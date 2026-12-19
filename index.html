@@ -84,9 +84,25 @@ section.page.active{display:block}
 #tasbeeh{text-align:center}
 #tasbeehCount{font-size:64px;color:var(--gold2);font-variant-numeric:tabular-nums;margin:10px 0}
 #tasbeehBtn{width:170px;height:170px;border-radius:50%;font-size:20px;background:radial-gradient(circle at 35% 35%,var(--accent),var(--card2));border:3px solid var(--gold)}
-.compass{width:220px;height:220px;margin:14px auto;border:3px solid var(--gold);border-radius:50%;position:relative;background:var(--input-bg)}
-#needle{position:absolute;top:50%;left:50%;width:4px;height:92px;background:linear-gradient(180deg,var(--gold2) 50%,#666 50%);transform-origin:50% 100%;transform:translate(-50%,-100%) rotate(0deg);border-radius:4px}
-.compass .kaaba{position:absolute;top:6px;left:50%;transform:translateX(-50%);font-size:22px}
+.compass{width:min(300px,86vw);aspect-ratio:1;margin:14px auto;position:relative}
+.compass svg{width:100%;height:100%;display:block;filter:drop-shadow(0 6px 14px rgba(0,0,0,.25))}
+.compass.aligned svg{filter:drop-shadow(0 0 18px rgba(20,180,90,.75))}
+#qiblaStatus{text-align:center;font-weight:700;margin-top:6px}
+#qiblaStatus.ok{color:#12a150}
+.qibla-deg{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+.qibla-deg span{background:var(--soft);border:1px solid var(--border);border-radius:999px;padding:5px 14px;font-size:14px;font-variant-numeric:tabular-nums}
+#searchOverlay{position:fixed;inset:0;z-index:200;background:var(--bg);display:none;flex-direction:column}
+#searchOverlay.open{display:flex}
+.search-top{display:flex;gap:8px;align-items:center;padding:14px;background:var(--card);border-bottom:2px solid var(--gold)}
+.search-top input{flex:1;font-size:18px;padding:12px 16px;border-radius:999px;border:2px solid var(--gold);background:var(--input-bg);color:var(--text);outline:none}
+.search-close{flex:none;width:44px;height:44px;border-radius:50%;font-size:18px}
+#searchResults{flex:1;overflow-y:auto;padding:12px 14px 90px}
+.search-sec{font-weight:800;color:var(--gold2);margin:14px 4px 8px;font-size:16px}
+.search-item{display:flex;align-items:center;gap:12px;width:100%;text-align:start;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:12px 14px;margin-bottom:8px;font-size:16px;color:var(--text);cursor:pointer}
+.search-item .ico{font-size:22px;flex:none}
+.search-item .sub{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.search-empty{text-align:center;color:var(--muted);padding:40px 10px;font-size:16px;line-height:2}
+.zikr.flash{outline:3px solid var(--gold)}
 .dua{font-size:17px;line-height:2;text-align:center}
 #reciterList{max-height:300px;overflow-y:auto;border:1px solid var(--border);border-radius:10px;margin-bottom:10px;background:var(--input-bg)}
 .reciter-item{display:flex;justify-content:space-between;align-items:center;padding:11px 12px;border-bottom:1px solid var(--border);cursor:pointer;font-size:16px;text-align:right}
@@ -320,8 +336,25 @@ header .sub{color:#e9f5ef}
 </div>
 <div class="card">
 <h2 data-i18n="qiblaTitle">🧭 اتجاه القبلة</h2>
-<div class="compass"><div class="kaaba">🕋</div><div id="needle"></div></div>
+<div class="compass" id="compassBox">
+<svg viewBox="0 0 300 300" role="img" aria-label="Qibla compass">
+<circle cx="150" cy="150" r="146" fill="var(--card)" stroke="var(--gold)" stroke-width="5"/>
+<circle cx="150" cy="150" r="132" fill="var(--input-bg)" stroke="var(--border)" stroke-width="1.5"/>
+<g id="dial"></g>
+<g id="qiblaArrow">
+<polygon points="150,40 164,150 150,137 136,150" fill="#0a7a5c" stroke="var(--gold)" stroke-width="2"/>
+<polygon points="150,262 158,150 150,163 142,150" fill="#9aa3a0"/>
+<text x="150" y="36" text-anchor="middle" font-size="27">🕋</text>
+</g>
+<polygon points="150,1 141,19 159,19" fill="#d33"/>
+<circle cx="150" cy="150" r="13" fill="var(--gold)" stroke="#fff" stroke-width="3"/>
+<circle cx="150" cy="150" r="4.5" fill="#0a7a5c"/>
+</svg>
+</div>
 <p style="text-align:center" id="qiblaText">—</p>
+<div class="qibla-deg"><span id="qiblaDeg">🕋 —°</span><span id="headingDeg">🧭 —°</span></div>
+<p id="qiblaStatus"></p>
+<p class="small" style="text-align:center;margin-top:6px" data-i18n="calibHint">لو السهم مش ثابت أو حاسه مش مظبوط: حرّك الفون على شكل رقم 8 كذا مرة بعيد عن الحديد والمغناطيس والسماعات، وامسكه أفقي.</p>
 <div class="row" style="margin-top:10px"><button class="ghost" onclick="enableCompass()" data-i18n="compassBtn">تشغيل البوصلة</button></div>
 </div>
 <div class="card">
@@ -475,6 +508,13 @@ header .sub{color:#e9f5ef}
 <div id="schedBody"></div>
 <div class="row" style="margin-top:14px"><button class="gold" onclick="closeSchedule()" data-i18n="close">إغلاق</button></div>
 </div></div>
+<div id="searchOverlay" role="dialog" aria-label="Search">
+<div class="search-top">
+<button class="search-close ghost" onclick="closeSearch()" aria-label="✕">✕</button>
+<input id="globalSearch" type="search" data-i18n-ph="searchAllPh" placeholder="ابحث عن سورة أو شيخ أو ذكر..." oninput="runGlobalSearch()" autocomplete="off">
+</div>
+<div id="searchResults"></div>
+</div>
 <nav class="tabs">
 <button data-nav="quran" onclick="showPage('quran',this)"><span class="ico">📖</span><span data-i18n="tabQuran">القرآن</span></button>
 <button data-nav="fav" onclick="showPage('fav',this)"><span class="ico">🤍</span><span data-i18n="tabFav">المفضلة</span></button>
@@ -540,6 +580,22 @@ tr:{ribbonMark:'🔖 Burayı işaretle (kırmızı kurdele)',ribbonMarkPage:'�
 ur:{ribbonMark:'🔖 یہاں نشان لگائیں (سرخ فیتہ)',ribbonMarkPage:'🔖 اس صفحے پر نشان لگائیں',ribbonContinue:'نشان سے جاری رکھیں',ribbonAt:'سرخ فیتہ یہاں ہے:',ribbonTapHint:'سرخ فیتہ لگانے کے لیے کسی آیت پر دبائیں'},
 id:{ribbonMark:'🔖 Tandai di sini (pita merah)',ribbonMarkPage:'🔖 Tandai halaman ini',ribbonContinue:'Lanjut dari tanda',ribbonAt:'Pita merah di',ribbonTapHint:'Ketuk ayat mana pun untuk meletakkan pita merah'}};
 Object.keys(RIBBON_I18N).forEach(l=>{if(I18N[l])Object.assign(I18N[l],RIBBON_I18N[l])});
+const QIBLA_I18N={
+ar:{dirN:'شمال',dirE:'شرق',dirS:'جنوب',dirW:'غرب',calibHint:'لو السهم مش ثابت أو حاسه مش مظبوط: حرّك الفون على شكل رقم 8 كذا مرة بعيد عن الحديد والمغناطيس والسماعات، وامسكه أفقي.',deviceDir:'اتجاه الفون',qiblaDeg:'القبلة',alignedQibla:'✅ انت كده واقف في اتجاه القبلة',turnRight:'لف يمين شوية',turnLeft:'لف شمال شوية',compassNA:'حساس البوصلة مش متاح على الجهاز ده، السهم ثابت على درجة القبلة من الشمال — وجّه الفون بنفسك للدرجة دي.',compassLowAcc:'دقة البوصلة ضعيفة دلوقتي — حرّك الفون على شكل 8 للمعايرة'},
+en:{dirN:'N',dirE:'E',dirS:'S',dirW:'W',calibHint:'If the arrow is unsteady or feels off: wave the phone in a figure-8 a few times, away from metal, magnets and speakers, and hold it flat.',deviceDir:'Phone heading',qiblaDeg:'Qibla',alignedQibla:'✅ You are facing the Qibla',turnRight:'Turn right a bit',turnLeft:'Turn left a bit',compassNA:'Compass sensor not available on this device; the arrow is fixed at the Qibla bearing from north.',compassLowAcc:'Compass accuracy is low — wave the phone in a figure-8 to calibrate'},
+fr:{dirN:'N',dirE:'E',dirS:'S',dirW:'O',calibHint:'Si la flèche est instable : bougez le téléphone en forme de 8, loin du métal et des aimants, à plat.',deviceDir:'Cap du téléphone',qiblaDeg:'Qibla',alignedQibla:'✅ Vous faites face à la Qibla',turnRight:'Tournez à droite',turnLeft:'Tournez à gauche',compassNA:'Capteur boussole indisponible ; flèche fixe sur le cap de la Qibla.',compassLowAcc:'Précision faible — bougez le téléphone en 8 pour calibrer'},
+tr:{dirN:'K',dirE:'D',dirS:'G',dirW:'B',calibHint:'Ok titriyorsa telefonu metal ve mıknatıslardan uzakta 8 şeklinde sallayın, düz tutun.',deviceDir:'Telefon yönü',qiblaDeg:'Kıble',alignedQibla:'✅ Kıbleye dönüksünüz',turnRight:'Biraz sağa dönün',turnLeft:'Biraz sola dönün',compassNA:'Pusula sensörü yok; ok kıble açısında sabit.',compassLowAcc:'Pusula hassasiyeti düşük — 8 şeklinde sallayarak kalibre edin'},
+ur:{dirN:'شمال',dirE:'مشرق',dirS:'جنوب',dirW:'مغرب',calibHint:'اگر سوئی ثابت نہ ہو تو فون کو دھات اور مقناطیس سے دور 8 کی شکل میں گھمائیں اور سیدھا رکھیں۔',deviceDir:'فون کی سمت',qiblaDeg:'قبلہ',alignedQibla:'✅ آپ قبلے کی طرف ہیں',turnRight:'تھوڑا دائیں گھومیں',turnLeft:'تھوڑا بائیں گھومیں',compassNA:'کمپاس سینسر دستیاب نہیں؛ سوئی قبلے کے زاویے پر ثابت ہے۔',compassLowAcc:'کمپاس کی درستگی کم ہے — 8 کی شکل میں گھما کر کیلیبریٹ کریں'},
+id:{dirN:'U',dirE:'T',dirS:'S',dirW:'B',calibHint:'Jika jarum goyang: gerakkan ponsel membentuk angka 8, jauh dari logam dan magnet, pegang datar.',deviceDir:'Arah ponsel',qiblaDeg:'Kiblat',alignedQibla:'✅ Anda menghadap kiblat',turnRight:'Putar kanan sedikit',turnLeft:'Putar kiri sedikit',compassNA:'Sensor kompas tidak tersedia; jarum tetap pada sudut kiblat.',compassLowAcc:'Akurasi kompas rendah — gerakkan ponsel membentuk 8 untuk kalibrasi'}};
+Object.keys(QIBLA_I18N).forEach(l=>{if(I18N[l])Object.assign(I18N[l],QIBLA_I18N[l])});
+const SEARCH_I18N={
+ar:{searchAllPh:'ابحث عن سورة أو شيخ أو ذكر...',searchHint:'اكتب اسم سورة أو شيخ أو كلمة من ذكر، والنتائج هتظهر وانت بتكتب.',searchNone:'مفيش نتائج للي كتبته، جرّب كلمة تانية.',secSurahs:'📖 السور',secSheikhs:'🎙️ الشيوخ',secAzkar:'📿 الأذكار'},
+en:{searchAllPh:'Search surah, sheikh or dhikr...',searchHint:'Type a surah name, a sheikh, or a word from a dhikr — results appear as you type.',searchNone:'No results, try another word.',secSurahs:'📖 Surahs',secSheikhs:'🎙️ Sheikhs',secAzkar:'📿 Adhkar'},
+fr:{searchAllPh:'Rechercher sourate, cheikh ou dhikr...',searchHint:'Tapez un nom de sourate, de cheikh ou un mot de dhikr.',searchNone:'Aucun résultat, essayez un autre mot.',secSurahs:'📖 Sourates',secSheikhs:'🎙️ Cheikhs',secAzkar:'📿 Adhkar'},
+tr:{searchAllPh:'Sure, hoca veya zikir ara...',searchHint:'Sure adı, hoca adı veya zikirden bir kelime yazın.',searchNone:'Sonuç yok, başka kelime deneyin.',secSurahs:'📖 Sureler',secSheikhs:'🎙️ Hocalar',secAzkar:'📿 Zikirler'},
+ur:{searchAllPh:'سورت، شیخ یا ذکر تلاش کریں...',searchHint:'سورت کا نام، شیخ کا نام یا ذکر کا لفظ لکھیں، نتائج ساتھ ساتھ آئیں گے۔',searchNone:'کوئی نتیجہ نہیں، دوسرا لفظ آزمائیں۔',secSurahs:'📖 سورتیں',secSheikhs:'🎙️ مشائخ',secAzkar:'📿 اذکار'},
+id:{searchAllPh:'Cari surah, syekh, atau dzikir...',searchHint:'Ketik nama surah, syekh, atau kata dari dzikir — hasil muncul saat mengetik.',searchNone:'Tidak ada hasil, coba kata lain.',secSurahs:'📖 Surah',secSheikhs:'🎙️ Syekh',secAzkar:'📿 Dzikir'}};
+Object.keys(SEARCH_I18N).forEach(l=>{if(I18N[l])Object.assign(I18N[l],SEARCH_I18N[l])});
 function t(k){return (I18N[curLang]&&I18N[curLang][k])||I18N.ar[k]||k}
 function cityLabel(){return loc.city==='الإسكندرية'?t('alexandria'):loc.city==='موقعي الحالي'?t('myLocation'):loc.city}
 function applyTheme(id){curTheme=id;document.documentElement.dataset.theme=id;localStorage.setItem('bp_theme',id);
@@ -652,16 +708,10 @@ if(now.getTime()>=salawat.next){salawat.next=now.getTime()+salawat.mins*60000;sa
 function fireSalawat(manual){
 if(navigator.vibrate)navigator.vibrate([200,100,200]);
 notify('ﷺ صلي على النبي','اللهم صلِّ وسلم وبارك على سيدنا محمد');
-const playFile=()=>{const a=document.getElementById('salawatAudio');a.currentTime=0;a.play().catch(()=>{})};
-let spoken=false;
-try{if('speechSynthesis'in window){
-const voices=speechSynthesis.getVoices();
-const ar=voices.find(v=>v.lang&&v.lang.toLowerCase().startsWith('ar'));
+const a=document.getElementById('salawatAudio');a.currentTime=0;
+a.play().catch(()=>{try{if('speechSynthesis'in window){const ar=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('ar'));
 if(ar){const u=new SpeechSynthesisUtterance('صلي على النبي. اللهم صل وسلم وبارك على سيدنا محمد وعلى آله وصحبه أجمعين');
-u.voice=ar;u.lang=ar.lang;u.rate=0.9;u.onerror=()=>{if(!spoken)playFile()};
-speechSynthesis.cancel();speechSynthesis.speak(u);spoken=true;
-setTimeout(()=>{if(!speechSynthesis.speaking&&!speechSynthesis.pending)playFile()},1500)}}}catch(e){}
-if(!spoken)playFile()}
+u.voice=ar;u.lang=ar.lang;u.rate=0.85;u.pitch=0.7;speechSynthesis.cancel();speechSynthesis.speak(u)}}}catch(e){}})}
 function notify(title,body){if('Notification'in window&&Notification.permission==='granted'){new Notification(title,{body,icon:'icon-192.png'})}}
 function toggleNotif(el){if(el.checked){if('Notification'in window){Notification.requestPermission().then(p=>{settings.notif=p==='granted';el.checked=settings.notif;saveSettings();if(settings.notif)notify('BECKHAM PRAYER',t('notifOn'))})}else{alert(t('noNotifSupport'));el.checked=false}}else{settings.notif=false;saveSettings()}}
 function togglePrayer(k,on){settings.prayers[k]=on;saveSettings()}
@@ -669,10 +719,58 @@ function saveSettings(){settings.adhan=document.getElementById('adhanToggle').ch
 function testAdhan(){const a=document.getElementById('adhanAudio');a.currentTime=0;a.play().catch(()=>alert(t('adhanNeedNet')))}
 function useGPS(){if(!navigator.geolocation)return alert(t('gpsNA'));navigator.geolocation.getCurrentPosition(p=>{loc={lat:p.coords.latitude,lng:p.coords.longitude,city:'موقعي الحالي'};localStorage.setItem('bp_loc',JSON.stringify(loc));renderPrayers();alert(t('gpsDone'))},()=>alert(t('gpsFail')))}
 function qiblaBearing(lat,lng){const kaabaLat=21.4225,kaabaLng=39.8262;const dLng=rad(kaabaLng-lng);const y=Math.sin(dLng)*Math.cos(rad(kaabaLat));const x=Math.cos(rad(lat))*Math.sin(rad(kaabaLat))-Math.sin(rad(lat))*Math.cos(rad(kaabaLat))*Math.cos(dLng);return (deg(Math.atan2(y,x))+360)%360}
-let heading=null;
-function updateQibla(){const b=qiblaBearing(loc.lat,loc.lng);const rot=heading===null?b:b-heading;document.getElementById('needle').style.transform='translate(-50%,-100%) rotate('+rot+'deg)';document.getElementById('qiblaText').textContent=t('qiblaFrom')+' '+cityLabel()+': '+Math.round(b)+'° '+t('fromNorth')+(heading===null?' — '+t('compassHint'):'')}
-function enableCompass(){const start=()=>{window.addEventListener('deviceorientationabsolute',e=>{if(e.alpha!==null){heading=(360-e.alpha)%360;updateQibla()}});window.addEventListener('deviceorientation',e=>{if(e.webkitCompassHeading!==undefined){heading=e.webkitCompassHeading;updateQibla()}else if(e.alpha!==null&&heading===null){heading=(360-e.alpha)%360;updateQibla()}})};
-if(typeof DeviceOrientationEvent!=='undefined'&&DeviceOrientationEvent.requestPermission){DeviceOrientationEvent.requestPermission().then(r=>{if(r==='granted')start()}).catch(()=>{})}else start()}
+let heading=null,headingRaw=null,compassAcc=null,compassOn=false,compassTimer=null,alignedWas=false;
+let dialRot=0,arrowRot=qiblaBearing(loc.lat,loc.lng);
+function buildDial(){const g=document.getElementById('dial');if(!g)return;let h='';
+for(let a=0;a<360;a+=10){const big=a%90===0,mid=a%30===0;const r1=big?112:(mid?120:126),r2=131;const x1=150+r1*Math.sin(rad(a)),y1=150-r1*Math.cos(rad(a)),x2=150+r2*Math.sin(rad(a)),y2=150-r2*Math.cos(rad(a));
+h+='<line x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+x2.toFixed(1)+'" y2="'+y2.toFixed(1)+'" stroke="'+(a===0?'#d33':'var(--muted)')+'" stroke-width="'+(big?3.5:mid?2:1)+'"/>';
+if(mid&&!big){const tx=150+100*Math.sin(rad(a)),ty=150-100*Math.cos(rad(a))+5;h+='<text x="'+tx.toFixed(1)+'" y="'+ty.toFixed(1)+'" text-anchor="middle" font-size="13" fill="var(--muted)">'+a+'</text>'}}
+const dirs=[[0,'dirN','#d33'],[90,'dirE','var(--text)'],[180,'dirS','var(--text)'],[270,'dirW','var(--text)']];
+dirs.forEach(d=>{const tx=150+92*Math.sin(rad(d[0])),ty=150-92*Math.cos(rad(d[0]))+7;
+h+='<text x="'+tx.toFixed(1)+'" y="'+ty.toFixed(1)+'" text-anchor="middle" font-size="'+(d[0]===0?20:17)+'" font-weight="800" fill="'+d[2]+'">'+t(d[1])+'</text>'});
+h+='<polygon points="150,26 142,48 158,48" fill="#d33"/>';
+g.innerHTML=h}
+function smoothAngle(cur,target,k){let d=((target-cur+540)%360)-180;return cur+d*k}
+function drawCompass(){const dial=document.getElementById('dial'),arrow=document.getElementById('qiblaArrow');if(!dial||!arrow)return;
+const b=qiblaBearing(loc.lat,loc.lng);
+const dialTarget=heading===null?0:-heading;
+const arrowTarget=heading===null?b:b-heading;
+dialRot=smoothAngle(dialRot,dialTarget,0.18);
+arrowRot=smoothAngle(arrowRot,arrowTarget,0.18);
+dial.setAttribute('transform','rotate('+dialRot.toFixed(2)+' 150 150)');
+arrow.setAttribute('transform','rotate('+arrowRot.toFixed(2)+' 150 150)');
+if(Math.abs(((dialTarget-dialRot+540)%360)-180)>0.05||Math.abs(((arrowTarget-arrowRot+540)%360)-180)>0.05)requestAnimationFrame(drawCompass)}
+function updateQibla(){buildDial();const b=qiblaBearing(loc.lat,loc.lng);
+document.getElementById('qiblaText').textContent=t('qiblaFrom')+' '+cityLabel()+': '+b.toFixed(1)+'° '+t('fromNorth');
+document.getElementById('qiblaDeg').textContent='🕋 '+t('qiblaDeg')+' '+Math.round(b)+'°';
+const st=document.getElementById('qiblaStatus'),box=document.getElementById('compassBox');
+if(heading===null){document.getElementById('headingDeg').textContent='🧭 '+t('deviceDir')+' —°';
+st.textContent=compassOn?t('compassNA'):'— '+t('compassHint');st.className='';box.classList.remove('aligned')}
+else{document.getElementById('headingDeg').textContent='🧭 '+t('deviceDir')+' '+Math.round(heading)+'°';
+let diff=((b-heading+540)%360)-180;
+if(Math.abs(diff)<=5){st.textContent=t('alignedQibla');st.className='ok';box.classList.add('aligned');
+if(!alignedWas&&navigator.vibrate)navigator.vibrate(120);alignedWas=true}
+else{st.textContent=(diff>0?t('turnRight'):t('turnLeft'))+' ('+Math.abs(Math.round(diff))+'°)';st.className='';box.classList.remove('aligned');alignedWas=false}
+if(compassAcc!==null&&compassAcc>25)st.textContent+=' — '+t('compassLowAcc')}
+requestAnimationFrame(drawCompass)}
+function onOrient(e){let h=null;
+if(e.webkitCompassHeading!==undefined&&e.webkitCompassHeading!==null){h=e.webkitCompassHeading;compassAcc=(e.webkitCompassAccuracy!==undefined&&e.webkitCompassAccuracy>=0)?e.webkitCompassAccuracy:null}
+else if(e.absolute&&e.alpha!==null){h=(360-e.alpha)%360}
+else if(e.type==='deviceorientationabsolute'&&e.alpha!==null){h=(360-e.alpha)%360}
+else return;
+const scr=(screen.orientation&&screen.orientation.angle)||window.orientation||0;
+h=(h+scr+360)%360;
+if(headingRaw===null)headingRaw=h;
+headingRaw=smoothAngle(headingRaw,h,0.25);
+heading=((headingRaw%360)+360)%360;
+updateQibla()}
+function enableCompass(){if(compassOn)return;compassOn=true;
+const start=()=>{window.addEventListener('deviceorientationabsolute',onOrient,true);
+window.addEventListener('deviceorientation',onOrient,true);
+compassTimer=setTimeout(()=>{if(heading===null)updateQibla()},3500);updateQibla()};
+if(typeof DeviceOrientationEvent!=='undefined'&&DeviceOrientationEvent.requestPermission){
+DeviceOrientationEvent.requestPermission().then(r=>{if(r==='granted')start();else{compassOn=false;updateQibla()}}).catch(()=>{compassOn=false;updateQibla()})}
+else start()}
 /* القرآن */
 function favSurahs(){try{return JSON.parse(localStorage.getItem('bp_fav_surahs')||'[]')}catch(e){return[]}}
 function toggleFav(n,ev){ev.stopPropagation();let f=favSurahs();f=f.includes(n)?f.filter(x=>x!==n):f.concat(n);localStorage.setItem('bp_fav_surahs',JSON.stringify(f));renderSurahs();renderFavs()}
@@ -758,7 +856,7 @@ const mr=document.getElementById('mushafRibbon');if(mr)mr.classList.toggle('show
 const mn=document.getElementById('mushafRibbonNote');if(mn){if(rb){mn.style.display='block';mn.textContent='🔖 '+t('ribbonAt')+' '+ribbonLabel(rb)}else mn.style.display='none'}}
 function changeFont(d){fontSize=Math.min(40,Math.max(16,fontSize+d));localStorage.setItem('bp_font',fontSize);document.getElementById('quranText').style.fontSize=fontSize+'px'}
 /* التلاوة — قائمة قرّاء mp3quran.net الكاملة */
-function normAr(s){return (s||'').replace(/[\u064B-\u0652\u0670]/g,'').replace(/[إأآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/\s+/g,' ').trim()}
+function normAr(s){return (s||'').replace(/[\u0640\u064B-\u065F\u0670\u06D6-\u06ED]/g,'').replace(/[إأآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/\s+/g,' ').trim()}
 function defaultMoshaf(r){let i=r.moshaf.findIndex(m=>m.name.includes('حفص عن عاصم')&&m.name.includes('مرتل'));if(i<0)i=r.moshaf.findIndex(m=>m.name.includes('حفص'));return i<0?0:i}
 function sortReciters(list){const fav=FAV_IDS.map(id=>list.find(r=>r.id===id)).filter(Boolean);const rest=list.filter(r=>!FAV_IDS.includes(r.id));return fav.concat(rest)}
 async function loadReciters(){
@@ -895,7 +993,7 @@ let azkarCounts={};
 function renderAzkar(key){window._azkarKey=key;const data=AZKAR[key];document.getElementById('azkarTitle').textContent=t('azkar_'+key);
 const list=document.getElementById('azkarList');list.innerHTML='';
 data.items.forEach((it,i)=>{const id=key+'_'+i;const done=azkarCounts[id]||0;
-const d=document.createElement('div');d.className='zikr';
+const d=document.createElement('div');d.className='zikr';d.id='z_'+id;
 d.innerHTML='<p>'+it[0]+'</p><div class="counter"><button class="'+(done>=it[1]?'gold':'')+'" onclick="tapZikr(\''+id+'\','+it[1]+')">'+t('countBtn')+'</button><span class="c '+(done>=it[1]?'done':'')+'" id="c_'+id+'">'+done+' / '+it[1]+(done>=it[1]?' ✓':'')+'</span><button class="ghost" style="flex:0 0 70px" onclick="resetZikr(\''+id+'\','+it[1]+')">'+t('resetBtn')+'</button></div>';
 list.appendChild(d)})}
 function tapZikr(id,target){azkarCounts[id]=Math.min(target,(azkarCounts[id]||0)+1);const el=document.getElementById('c_'+id);el.textContent=azkarCounts[id]+' / '+target+(azkarCounts[id]>=target?' ✓':'');if(azkarCounts[id]>=target)el.classList.add('done');if(navigator.vibrate)navigator.vibrate(20)}
@@ -907,7 +1005,35 @@ function tasbeehReset(){tasbeeh=0;document.getElementById('tasbeehCount').textCo
 function showPage(name,btn){document.querySelectorAll('section.page').forEach(s=>s.classList.remove('active'));document.getElementById('page-'+name).classList.add('active');
 document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.nav===name||(name==='search'&&b.dataset.nav==='search')));
 if(name==='fav')renderFavs();window.scrollTo(0,0)}
-function goSearch(btn){showPage('quran');document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.nav==='search'));setTimeout(()=>document.getElementById('surahSearch').focus(),80)}
+function goSearch(btn){document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.nav==='search'));
+const ov=document.getElementById('searchOverlay');ov.classList.add('open');
+const inp=document.getElementById('globalSearch');inp.placeholder=t('searchAllPh');runGlobalSearch();
+setTimeout(()=>inp.focus(),60)}
+function closeSearch(){document.getElementById('searchOverlay').classList.remove('open')}
+function searchData(q){q=normAr(q);if(!q)return null;
+const surahs=SURAHS.filter(x=>normAr(x.name).includes(q)||String(x.n)===q).slice(0,12);
+const pool=ALL_RECITERS.length?ALL_RECITERS:FALLBACK_RECITERS;
+const sheikhs=pool.filter(r=>normAr(r.name).includes(q)).slice(0,12);
+const azkar=[];
+Object.keys(AZKAR).forEach(k=>{AZKAR[k].items.forEach((it,i)=>{if(azkar.length<12&&normAr(it[0]).includes(q))azkar.push({key:k,i:i,text:it[0]})})});
+return{surahs: surahs,sheikhs:sheikhs,azkar:azkar}}
+function runGlobalSearch(){const inp=document.getElementById('globalSearch'),box=document.getElementById('searchResults');
+const res=searchData(inp.value);
+if(!res){box.innerHTML='<div class="search-empty">🔍<br>'+t('searchHint')+'</div>';return}
+if(!res.surahs.length&&!res.sheikhs.length&&!res.azkar.length){box.innerHTML='<div class="search-empty">'+t('searchNone')+'</div>';return}
+let h='';
+if(res.surahs.length){h+='<div class="search-sec">'+t('secSurahs')+'</div>';
+res.surahs.forEach(x=>{h+='<button class="search-item" onclick="searchGoSurah('+x.n+')"><span class="ico">📖</span><span>'+t('surahWord')+' '+x.name+'<span class="sub">'+x.n+' • '+(x.rev==='مكية'?t('makki'):t('madani'))+' • '+x.ayahs+' '+t('ayahWord')+'</span></span></button>'})}
+if(res.sheikhs.length){h+='<div class="search-sec">'+t('secSheikhs')+'</div>';
+res.sheikhs.forEach(r=>{h+='<button class="search-item" onclick="searchGoSheikh('+r.id+')"><span class="ico">🎙️</span><span>'+r.name+'<span class="sub">'+t('sheikhWord')+'</span></span></button>'})}
+if(res.azkar.length){h+='<div class="search-sec">'+t('secAzkar')+'</div>';
+res.azkar.forEach(z=>{h+='<button class="search-item" onclick="searchGoZikr(\''+z.key+'\','+z.i+')"><span class="ico">📿</span><span>'+z.text.slice(0,90)+(z.text.length>90?'…':'')+'<span class="sub">'+t('azkar_'+z.key)+'</span></span></button>'})}
+box.innerHTML=h}
+function searchGoSurah(n){closeSearch();showPage('quran');openSurah(n)}
+function searchGoSheikh(id){closeSearch();goFavSheikh(id)}
+function searchGoZikr(key,i){closeSearch();showPage('azkar');renderAzkar(key);
+setTimeout(()=>{const el=document.getElementById('z_'+key+'_'+i);if(el){el.scrollIntoView({block:'center'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),2500)}},80)}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSearch()});
 
 /* ===== البث المباشر وشريط التشغيل ===== */
 const LIVE_STREAMS=['https://radio.xecod.com/station/quran-cairo','https://n12.radiojar.com/8s5u5tpdtwzuv'];
