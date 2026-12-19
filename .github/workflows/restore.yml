@@ -1,0 +1,17 @@
+name: Restore pre-redesign
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout 3c726b7 -- index.html sw.js
+          git commit -m "Restore index.html and sw.js to pre-redesign version"
+          git push
