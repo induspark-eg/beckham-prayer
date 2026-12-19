@@ -8,49 +8,63 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <style>
-:root{--bg:#071f18;--card:#0d2f24;--card2:#11402f;--gold:#d4af37;--gold2:#f0d47a;--text:#f5f1e3;--muted:#b9c9bf;--accent:#1d7a55}
+:root{--bg:#071f18;--bg2:#0a2a1f;--card:#0d2f24;--card2:#11402f;--border:#1c4a38;--gold:#d4af37;--gold2:#f0d47a;--text:#f5f1e3;--muted:#b9c9bf;--accent:#1d7a55;--input-bg:#08241a;--tabs-bg:#06231a;--on-gold:#241a00;--soft:rgba(212,175,55,.14);--soft2:rgba(212,175,55,.08);--done:#7ee2a8}
+html[data-theme="black-gold"]{--bg:#0a0a0a;--bg2:#161616;--card:#181818;--card2:#212121;--border:#3d3520;--gold:#d4af37;--gold2:#f0d47a;--text:#f5f1e3;--muted:#b8b0a0;--accent:#8a6d1f;--input-bg:#101010;--tabs-bg:#050505;--on-gold:#241a00;--soft:rgba(212,175,55,.16);--soft2:rgba(212,175,55,.09);--done:#7ee2a8}
+html[data-theme="navy-silver"]{--bg:#0a1628;--bg2:#0e1e38;--card:#12263f;--card2:#183354;--border:#2a4a73;--gold:#c0c8d4;--gold2:#eef2f8;--text:#eef2f8;--muted:#a8b8cc;--accent:#2f6fb2;--input-bg:#0d1d33;--tabs-bg:#071222;--on-gold:#0a1628;--soft:rgba(192,200,212,.16);--soft2:rgba(192,200,212,.09);--done:#7ee2a8}
+html[data-theme="brown-beige"]{--bg:#241a12;--bg2:#2e2117;--card:#38291b;--card2:#453322;--border:#5d4630;--gold:#d9b380;--gold2:#f0d9b5;--text:#f7efe3;--muted:#cbb59a;--accent:#9a6b3f;--input-bg:#2b1f14;--tabs-bg:#1a120b;--on-gold:#2b1c08;--soft:rgba(217,179,128,.16);--soft2:rgba(217,179,128,.09);--done:#a8e2b0}
+html[data-theme="white-green"]{--bg:#f4f8f5;--bg2:#e6f1ea;--card:#ffffff;--card2:#eef6f1;--border:#cfe3d6;--gold:#1d7a55;--gold2:#145c3f;--text:#17352a;--muted:#5d7a6c;--accent:#1d7a55;--input-bg:#f0f7f2;--tabs-bg:#ffffff;--on-gold:#ffffff;--soft:rgba(29,122,85,.13);--soft2:rgba(29,122,85,.07);--done:#1d7a55}
+html[data-theme="pink"]{--bg:#fdf3f6;--bg2:#fbe7ee;--card:#ffffff;--card2:#fdf0f4;--border:#f3cfdc;--gold:#c2577f;--gold2:#a83e66;--text:#4a2434;--muted:#9a7284;--accent:#d97b9f;--input-bg:#fdf3f6;--tabs-bg:#ffffff;--on-gold:#ffffff;--soft:rgba(194,87,127,.13);--soft2:rgba(194,87,127,.07);--done:#2e9e63}
+html[data-theme="purple-gold"]{--bg:#1a1030;--bg2:#221544;--card:#271a4d;--card2:#32225e;--border:#4a3580;--gold:#d4af37;--gold2:#f0d47a;--text:#f3efff;--muted:#bdb0dd;--accent:#7b5cc9;--input-bg:#1e1440;--tabs-bg:#120a26;--on-gold:#241a00;--soft:rgba(212,175,55,.16);--soft2:rgba(212,175,55,.09);--done:#7ee2a8}
+.theme-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
+.theme-opt{background:var(--input-bg);border:2px solid var(--border);border-radius:14px;padding:12px 6px;text-align:center;cursor:pointer;color:var(--text);font-size:13px}
+.theme-opt.selected{border-color:var(--gold);background:var(--soft)}
+.theme-opt .dots{display:flex;justify-content:center;gap:5px;margin-bottom:8px}
+.theme-opt .dot{width:26px;height:26px;border-radius:50%;border:1px solid rgba(128,128,128,.4)}
+.lang-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
+.lang-opt{background:var(--input-bg);border:2px solid var(--border);border-radius:14px;padding:13px 6px;text-align:center;cursor:pointer;color:var(--text);font-size:15px}
+.lang-opt.selected{border-color:var(--gold);background:var(--soft);font-weight:700}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#071f18,#0a2a1f);color:var(--text);min-height:100vh;padding-bottom:84px}
+body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:linear-gradient(180deg,var(--bg),var(--bg2));color:var(--text);min-height:100vh;padding-bottom:84px}
 header{text-align:center;padding:20px 12px 8px}
 header h1{font-size:26px;color:var(--gold2);letter-spacing:1px}
 header .sub{color:var(--muted);font-size:13px;margin-top:4px}
 #hijri{color:var(--gold);font-size:14px;margin-top:6px}
 main{max-width:640px;margin:0 auto;padding:10px 12px}
-.card{background:var(--card);border:1px solid #1c4a38;border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 4px 18px rgba(0,0,0,.35)}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 4px 18px rgba(0,0,0,.35)}
 .card h2{color:var(--gold2);font-size:18px;margin-bottom:12px}
-.next{text-align:center;background:linear-gradient(135deg,#11402f,#0d2f24);border:1px solid var(--gold)}
+.next{text-align:center;background:linear-gradient(135deg,var(--card2),var(--card));border:1px solid var(--gold)}
 .next .label{color:var(--muted);font-size:14px}
 .next .pname{font-size:34px;color:var(--gold2);font-weight:700;margin:4px 0}
 .next .count{font-size:26px;font-variant-numeric:tabular-nums;direction:ltr}
 .next .at{color:var(--muted);font-size:14px;margin-top:2px}
-.prayer{display:flex;justify-content:space-between;align-items:center;padding:12px 10px;border-bottom:1px solid #1c4a38;font-size:17px}
+.prayer{display:flex;justify-content:space-between;align-items:center;padding:12px 10px;border-bottom:1px solid var(--border);font-size:17px}
 .prayer:last-child{border-bottom:none}
-.prayer.current{background:rgba(212,175,55,.14);border-radius:10px;color:var(--gold2);font-weight:700}
+.prayer.current{background:var(--soft);border-radius:10px;color:var(--gold2);font-weight:700}
 .prayer .time{font-variant-numeric:tabular-nums;direction:ltr}
 .prayer label{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:4px}
 button{background:var(--accent);color:#fff;border:none;border-radius:10px;padding:10px 16px;font-size:15px;cursor:pointer;font-family:inherit}
-button.gold{background:var(--gold);color:#241a00;font-weight:700}
+button.gold{background:var(--gold);color:var(--on-gold);font-weight:700}
 button.ghost{background:transparent;border:1px solid var(--gold);color:var(--gold2)}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .row>*{flex:1}
-input[type=search],select{width:100%;padding:12px;border-radius:10px;border:1px solid #1c4a38;background:#08241a;color:var(--text);font-size:16px;font-family:inherit;margin-bottom:10px}
-.surah-item{display:flex;justify-content:space-between;align-items:center;padding:12px 10px;border-bottom:1px solid #1c4a38;cursor:pointer;font-size:17px}
-.surah-item:active{background:rgba(212,175,55,.12)}
+input[type=search],select{width:100%;padding:12px;border-radius:10px;border:1px solid var(--border);background:var(--input-bg);color:var(--text);font-size:16px;font-family:inherit;margin-bottom:10px}
+.surah-item{display:flex;justify-content:space-between;align-items:center;padding:12px 10px;border-bottom:1px solid var(--border);cursor:pointer;font-size:17px}
+.surah-item:active{background:var(--soft)}
 .surah-item .meta{color:var(--muted);font-size:12px}
 .num{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border:1px solid var(--gold);border-radius:50%;color:var(--gold2);font-size:13px;margin-left:10px;flex:none}
 #reader{display:none}
 #quranText{line-height:2.3;text-align:justify;font-family:'Traditional Arabic','Amiri',serif}
 #quranText .ayah-num{color:var(--gold);font-size:.75em}
 .basmala{text-align:center;font-size:1.2em;color:var(--gold2);margin-bottom:10px;font-family:'Traditional Arabic','Amiri',serif}
-.zikr{background:#08241a;border:1px solid #1c4a38;border-radius:12px;padding:14px;margin-bottom:10px}
+.zikr{background:var(--input-bg);border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:10px}
 .zikr p{line-height:1.9;font-size:16px}
 .zikr .src{color:var(--muted);font-size:12px;margin-top:6px}
 .counter{display:flex;align-items:center;gap:10px;margin-top:10px}
 .counter button{flex:1;padding:12px;font-size:16px}
 .counter .c{font-size:20px;color:var(--gold2);min-width:64px;text-align:center;font-variant-numeric:tabular-nums}
-.counter .done{color:#7ee2a8}
-.tabs{position:fixed;bottom:0;right:0;left:0;background:#06231a;border-top:1px solid var(--gold);display:flex;z-index:50}
-.tabs button{flex:1;background:none;border:none;color:var(--muted);padding:10px 2px;font-size:12px;border-radius:0}
+.counter .done{color:var(--done)}
+.tabs{position:fixed;bottom:0;right:0;left:0;background:var(--tabs-bg);border-top:1px solid var(--gold);display:flex;z-index:50}
+.tabs button{flex:1;background:none;border:none;color:var(--muted);padding:10px 1px;font-size:11px;border-radius:0}
 .tabs button.active{color:var(--gold2);font-weight:700}
 .tabs .ico{display:block;font-size:20px;margin-bottom:2px}
 section.page{display:none}
@@ -59,32 +73,33 @@ section.page.active{display:block}
 .player .now{font-size:18px;color:var(--gold2);margin:8px 0}
 .player audio{width:100%;margin:10px 0}
 .small{font-size:12px;color:var(--muted);line-height:1.7}
-.switch{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #1c4a38;font-size:15px}
+.switch{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border);font-size:15px}
 #tasbeeh{text-align:center}
 #tasbeehCount{font-size:64px;color:var(--gold2);font-variant-numeric:tabular-nums;margin:10px 0}
-#tasbeehBtn{width:170px;height:170px;border-radius:50%;font-size:20px;background:radial-gradient(circle at 35% 35%,#1d7a55,#0b3d2e);border:3px solid var(--gold)}
-.compass{width:220px;height:220px;margin:14px auto;border:3px solid var(--gold);border-radius:50%;position:relative;background:#08241a}
+#tasbeehBtn{width:170px;height:170px;border-radius:50%;font-size:20px;background:radial-gradient(circle at 35% 35%,var(--accent),var(--card2));border:3px solid var(--gold)}
+.compass{width:220px;height:220px;margin:14px auto;border:3px solid var(--gold);border-radius:50%;position:relative;background:var(--input-bg)}
 #needle{position:absolute;top:50%;left:50%;width:4px;height:92px;background:linear-gradient(180deg,var(--gold2) 50%,#666 50%);transform-origin:50% 100%;transform:translate(-50%,-100%) rotate(0deg);border-radius:4px}
 .compass .kaaba{position:absolute;top:6px;left:50%;transform:translateX(-50%);font-size:22px}
 .dua{font-size:17px;line-height:2;text-align:center}
-#reciterList{max-height:300px;overflow-y:auto;border:1px solid #1c4a38;border-radius:10px;margin-bottom:10px;background:#08241a}
-.reciter-item{display:flex;justify-content:space-between;align-items:center;padding:11px 12px;border-bottom:1px solid #1c4a38;cursor:pointer;font-size:16px;text-align:right}
+#reciterList{max-height:300px;overflow-y:auto;border:1px solid var(--border);border-radius:10px;margin-bottom:10px;background:var(--input-bg)}
+.reciter-item{display:flex;justify-content:space-between;align-items:center;padding:11px 12px;border-bottom:1px solid var(--border);cursor:pointer;font-size:16px;text-align:right}
 .reciter-item:last-child{border-bottom:none}
-.reciter-item:active{background:rgba(212,175,55,.12)}
-.reciter-item.selected{background:rgba(212,175,55,.18);color:var(--gold2);font-weight:700}
+.reciter-item:active{background:var(--soft)}
+.reciter-item.selected{background:var(--soft);color:var(--gold2);font-weight:700}
 .reciter-item .meta{color:var(--muted);font-size:11px;flex:none;margin-right:8px}
-.fav-head{padding:8px 12px;color:var(--gold);font-size:13px;font-weight:700;background:rgba(212,175,55,.08)}
+.fav-head{padding:8px 12px;color:var(--gold);font-size:13px;font-weight:700;background:var(--soft2)}
 #mushafWrap{background:#fdfaf0;border-radius:12px;overflow:auto;max-height:78vh;touch-action:pan-y}
 #mushafImg{width:100%;display:block;transition:width .25s}
 #mushafWrap.zoomed #mushafImg{width:190%;max-width:none}
 #mushafMeta{text-align:center;color:var(--gold2);font-size:16px;margin:10px 0}
-input[type=number]{width:100%;padding:12px;border-radius:10px;border:1px solid #1c4a38;background:#08241a;color:var(--text);font-size:16px;font-family:inherit;margin-bottom:10px}
+input[type=number]{width:100%;padding:12px;border-radius:10px;border:1px solid var(--border);background:var(--input-bg);color:var(--text);font-size:16px;font-family:inherit;margin-bottom:10px}
 </style>
+<script>try{var _t=localStorage.getItem('bp_theme');if(_t)document.documentElement.dataset.theme=_t;var _l=localStorage.getItem('bp_lang');if(_l){document.documentElement.lang=_l;document.documentElement.dir=(_l==='ar'||_l==='ur')?'rtl':'ltr'}}catch(e){}</script>
 </head>
 <body>
 <header>
 <h1>🕌 BECKHAM PRAYER</h1>
-<div class="sub">الصلاة • القرآن • التلاوة • الأذكار</div>
+<div class="sub" data-i18n="subtitle">الصلاة • القرآن • التلاوة • الأذكار</div>
 <div id="hijri"></div>
 </header>
 <main>
@@ -92,49 +107,49 @@ input[type=number]{width:100%;padding:12px;border-radius:10px;border:1px solid #
 <!-- الصلاة -->
 <section class="page active" id="page-prayer">
 <div class="card next">
-<div class="label">الصلاة القادمة</div>
+<div class="label" data-i18n="nextPrayer">الصلاة القادمة</div>
 <div class="pname" id="nextName">—</div>
 <div class="count" id="countdown">--:--:--</div>
 <div class="at" id="nextAt"></div>
 </div>
 <div class="card">
-<h2>مواقيت الصلاة — <span id="cityName">الإسكندرية</span></h2>
+<h2><span data-i18n="prayerTimes">مواقيت الصلاة</span> — <span id="cityName">الإسكندرية</span></h2>
 <div id="prayerList"></div>
 <div class="row" style="margin-top:12px">
-<button class="ghost" onclick="useGPS()">📍 تحديد موقعي</button>
-<button class="ghost" onclick="testAdhan()">🔊 تجربة الأذان</button>
+<button class="ghost" onclick="useGPS()" data-i18n="gps">📍 تحديد موقعي</button>
+<button class="ghost" onclick="testAdhan()" data-i18n="testAdhan">🔊 تجربة الأذان</button>
 </div>
-<p class="small" style="margin-top:10px">طريقة الحساب: الهيئة المصرية العامة للمساحة. الحساب فلكي محلي على جهازك من غير إنترنت.</p>
-</div>
-<div class="card">
-<h2>🔔 التذكير بالصلاة</h2>
-<div class="switch"><span>تفعيل إشعارات الصلاة</span><input type="checkbox" id="notifToggle" onchange="toggleNotif(this)"></div>
-<div class="switch"><span>صوت الأذان عند وقت الصلاة</span><input type="checkbox" id="adhanToggle" checked onchange="saveSettings()"></div>
-<div class="switch"><span>تنبيه قبل الصلاة بـ10 دقائق</span><input type="checkbox" id="preToggle" onchange="saveSettings()"></div>
-<p class="small" style="margin-top:8px">ملحوظة بصراحة: الإشعارات بتشتغل طول ما التطبيق/الصفحة مفتوحين أو شغالين في الخلفية. لو قفلت التطبيق خالص من الموبايل، المتصفح ممكن ما يبعتش الإشعار — خليه مفتوح أو مثبّت على الشاشة الرئيسية لأحسن نتيجة.</p>
+<p class="small" style="margin-top:10px" data-i18n="calcNote">طريقة الحساب: الهيئة المصرية العامة للمساحة. الحساب فلكي محلي على جهازك من غير إنترنت.</p>
 </div>
 <div class="card">
-<h2>ﷺ تذكير الصلاة على النبي</h2>
-<div class="switch"><span>تفعيل التذكير الدوري بصوت</span><input type="checkbox" id="salawatToggle" onchange="toggleSalawat(this)"></div>
-<div class="switch"><span>كل قد إيه؟</span>
+<h2 data-i18n="reminderTitle">🔔 التذكير بالصلاة</h2>
+<div class="switch"><span data-i18n="notifEnable">تفعيل إشعارات الصلاة</span><input type="checkbox" id="notifToggle" onchange="toggleNotif(this)"></div>
+<div class="switch"><span data-i18n="adhanSound">صوت الأذان عند وقت الصلاة</span><input type="checkbox" id="adhanToggle" checked onchange="saveSettings()"></div>
+<div class="switch"><span data-i18n="pre10">تنبيه قبل الصلاة بـ10 دقائق</span><input type="checkbox" id="preToggle" onchange="saveSettings()"></div>
+<p class="small" style="margin-top:8px" data-i18n="notifNote">ملحوظة بصراحة: الإشعارات بتشتغل طول ما التطبيق/الصفحة مفتوحين أو شغالين في الخلفية. لو قفلت التطبيق خالص من الموبايل، المتصفح ممكن ما يبعتش الإشعار — خليه مفتوح أو مثبّت على الشاشة الرئيسية لأحسن نتيجة.</p>
+</div>
+<div class="card">
+<h2 data-i18n="salawatTitle">ﷺ تذكير الصلاة على النبي</h2>
+<div class="switch"><span data-i18n="salawatEnable">تفعيل التذكير الدوري بصوت</span><input type="checkbox" id="salawatToggle" onchange="toggleSalawat(this)"></div>
+<div class="switch"><span data-i18n="salawatEvery">كل قد إيه؟</span>
 <select id="salawatInterval" style="width:auto;margin:0" onchange="changeSalawatInterval()">
-<option value="5">كل 5 دقائق</option>
-<option value="15">كل 15 دقيقة</option>
-<option value="30">كل 30 دقيقة</option>
-<option value="60">كل ساعة</option>
+<option value="5" data-i18n="every5">كل 5 دقائق</option>
+<option value="15" data-i18n="every15">كل 15 دقيقة</option>
+<option value="30" data-i18n="every30">كل 30 دقيقة</option>
+<option value="60" data-i18n="every60">كل ساعة</option>
 </select></div>
-<div class="row" style="margin-top:10px"><button class="gold" onclick="fireSalawat(true)">🔊 جرّب دلوقتي: صلي على النبي</button></div>
+<div class="row" style="margin-top:10px"><button class="gold" onclick="fireSalawat(true)" data-i18n="salawatTry">🔊 جرّب دلوقتي: صلي على النبي</button></div>
 <p class="small" style="margin-top:8px" id="salawatNext"></p>
-<p class="small" style="margin-top:4px">ملحوظة بصراحة: التذكير بيشتغل طول ما التطبيق مفتوح أو شغال في الخلفية، وبيقول بصوت «صلي على النبي» مع إشعار واهتزاز. لو قفلت التطبيق خالص من الموبايل التذكير هيقف لحد ما تفتحه تاني.</p>
+<p class="small" style="margin-top:4px" data-i18n="salawatNote">ملحوظة بصراحة: التذكير بيشتغل طول ما التطبيق مفتوح أو شغال في الخلفية، وبيقول بصوت «صلي على النبي» مع إشعار واهتزاز. لو قفلت التطبيق خالص من الموبايل التذكير هيقف لحد ما تفتحه تاني.</p>
 </div>
 <div class="card">
-<h2>🧭 اتجاه القبلة</h2>
+<h2 data-i18n="qiblaTitle">🧭 اتجاه القبلة</h2>
 <div class="compass"><div class="kaaba">🕋</div><div id="needle"></div></div>
 <p style="text-align:center" id="qiblaText">—</p>
-<div class="row" style="margin-top:10px"><button class="ghost" onclick="enableCompass()">تشغيل البوصلة</button></div>
+<div class="row" style="margin-top:10px"><button class="ghost" onclick="enableCompass()" data-i18n="compassBtn">تشغيل البوصلة</button></div>
 </div>
 <div class="card">
-<h2>🤲 دعاء اليوم</h2>
+<h2 data-i18n="duaTitle">🤲 دعاء اليوم</h2>
 <p class="dua" id="duaText"></p>
 </div>
 </section>
@@ -142,24 +157,24 @@ input[type=number]{width:100%;padding:12px;border-radius:10px;border:1px solid #
 <!-- القرآن -->
 <section class="page" id="page-quran">
 <div class="card" id="surahListCard">
-<h2>📖 القرآن الكريم</h2>
-<input type="search" id="surahSearch" placeholder="ابحث عن سورة..." oninput="renderSurahs()">
-<div class="row" id="bookmarkRow" style="display:none;margin-bottom:10px"><button class="gold" onclick="openBookmark()">🔖 أكمل من آخر موضع</button></div>
+<h2 data-i18n="quranTitle">📖 القرآن الكريم</h2>
+<input type="search" id="surahSearch" data-i18n-ph="searchSurah" placeholder="ابحث عن سورة..." oninput="renderSurahs()">
+<div class="row" id="bookmarkRow" style="display:none;margin-bottom:10px"><button class="gold" onclick="openBookmark()" data-i18n="bookmark">🔖 أكمل من آخر موضع</button></div>
 <div id="surahList"></div>
 </div>
 <div class="card" id="reader">
 <div class="row" style="margin-bottom:10px">
-<button class="ghost" onclick="closeReader()">← السور</button>
+<button class="ghost" onclick="closeReader()" data-i18n="backSurahs">← السور</button>
 <button class="ghost" onclick="changeFont(2)">A+</button>
 <button class="ghost" onclick="changeFont(-2)">A-</button>
-<button class="gold" onclick="playSurah(currentSurah)">🎧 استمع</button>
+<button class="gold" onclick="playSurah(currentSurah)" data-i18n="listen">🎧 استمع</button>
 </div>
 <h2 id="readerTitle" style="text-align:center"></h2>
 <div class="basmala" id="basmala">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
 <div id="quranText">جاري التحميل...</div>
 <div class="row" style="margin-top:14px">
-<button class="ghost" onclick="openSurah(currentSurah-1)">السورة السابقة</button>
-<button class="ghost" onclick="openSurah(currentSurah+1)">السورة التالية</button>
+<button class="ghost" onclick="openSurah(currentSurah-1)" data-i18n="prevSurah">السورة السابقة</button>
+<button class="ghost" onclick="openSurah(currentSurah+1)" data-i18n="nextSurah">السورة التالية</button>
 </div>
 </div>
 </section>
@@ -167,40 +182,40 @@ input[type=number]{width:100%;padding:12px;border-radius:10px;border:1px solid #
 <!-- المصحف -->
 <section class="page" id="page-mushaf">
 <div class="card">
-<h2>📕 المصحف — مصحف المدينة</h2>
+<h2 data-i18n="mushafTitle">📕 المصحف — مصحف المدينة</h2>
 <div class="row">
 <select id="mushafSurah" onchange="mushafGoSurah(this.value)"></select>
 <select id="mushafJuz" onchange="mushafGoJuz(this.value)"></select>
 </div>
 <div class="row">
-<input type="number" id="mushafPageInput" min="1" max="604" placeholder="رقم الصفحة (1-604)">
-<button class="gold" style="flex:0 0 90px;margin-bottom:10px" onclick="mushafGoInput()">اذهب</button>
+<input type="number" id="mushafPageInput" min="1" max="604" data-i18n-ph="pageInput" placeholder="رقم الصفحة (1-604)">
+<button class="gold" style="flex:0 0 90px;margin-bottom:10px" onclick="mushafGoInput()" data-i18n="go">اذهب</button>
 </div>
 <div id="mushafWrap"><img id="mushafImg" alt="صفحة من المصحف"></div>
 <div id="mushafMeta">صفحة 1 من 604</div>
 <div class="row">
-<button class="ghost" onclick="mushafNav(1)">الصفحة التالية ◀</button>
-<button class="ghost" onclick="toggleMushafZoom()">🔍 تكبير</button>
-<button class="ghost" onclick="mushafNav(-1)">▶ الصفحة السابقة</button>
+<button class="ghost" onclick="mushafNav(1)" data-i18n="nextPage">الصفحة التالية ◀</button>
+<button class="ghost" onclick="toggleMushafZoom()" data-i18n="zoom">🔍 تكبير</button>
+<button class="ghost" onclick="mushafNav(-1)" data-i18n="prevPage">▶ الصفحة السابقة</button>
 </div>
-<p class="small" style="margin-top:10px">قلّب بالسحب يمين/شمال على الصفحة، ودوس عليها أو على «تكبير» للتكبير. آخر صفحة بتتحفظ تلقائيًا. صور الصفحات من quran.com (مصحف المدينة، 604 صفحة) وتحتاج إنترنت أول مرة، وبعدين المتصفح بيخزنها.</p>
+<p class="small" style="margin-top:10px" data-i18n="mushafNote">قلّب بالسحب يمين/شمال على الصفحة، ودوس عليها أو على «تكبير» للتكبير. آخر صفحة بتتحفظ تلقائيًا. صور الصفحات من quran.com (مصحف المدينة، 604 صفحة) وتحتاج إنترنت أول مرة، وبعدين المتصفح بيخزنها.</p>
 </div>
 </section>
 
 <!-- التلاوة -->
 <section class="page" id="page-audio">
 <div class="card player">
-<h2>🎧 التلاوة بأصوات الشيوخ</h2>
-<input type="search" id="reciterSearch" placeholder="ابحث باسم الشيخ..." oninput="renderReciters()">
+<h2 data-i18n="audioTitle">🎧 التلاوة بأصوات الشيوخ</h2>
+<input type="search" id="reciterSearch" data-i18n-ph="searchReciter" placeholder="ابحث باسم الشيخ..." oninput="renderReciters()">
 <div id="reciterList"><div class="fav-head">جاري تحميل قائمة الشيوخ...</div></div>
 <select id="moshafSelect" onchange="changeMoshaf()"></select>
 <select id="audioSurahSelect"></select>
-<div class="now" id="nowPlaying">اختر شيخًا وسورة واضغط تشغيل</div>
+<div class="now" id="nowPlaying" data-i18n="nowDefault">اختر شيخًا وسورة واضغط تشغيل</div>
 <audio id="audio" controls preload="none"></audio>
 <div class="row">
-<button class="ghost" onclick="seekAudio(-10)">⏪ 10 ثواني</button>
-<button class="gold" onclick="playSelected()">▶ تشغيل</button>
-<button class="ghost" onclick="seekAudio(10)">10 ثواني ⏩</button>
+<button class="ghost" onclick="seekAudio(-10)" data-i18n="seekBack">⏪ 10 ثواني</button>
+<button class="gold" onclick="playSelected()" data-i18n="play">▶ تشغيل</button>
+<button class="ghost" onclick="seekAudio(10)" data-i18n="seekFwd">10 ثواني ⏩</button>
 </div>
 <div class="row" style="margin-top:8px">
 <button class="ghost" onclick="setSpeed(0.75)">0.75x</button>
@@ -208,7 +223,7 @@ input[type=number]{width:100%;padding:12px;border-radius:10px;border:1px solid #
 <button class="ghost" onclick="setSpeed(1.25)">1.25x</button>
 <button class="ghost" onclick="setSpeed(1.5)">1.5x</button>
 </div>
-<div class="switch"><span>تشغيل السورة التالية تلقائيًا</span><input type="checkbox" id="autoNext" checked></div>
+<div class="switch"><span data-i18n="autoNext">تشغيل السورة التالية تلقائيًا</span><input type="checkbox" id="autoNext" checked></div>
 <p class="small" id="reciterCount">التلاوات من mp3quran.net وتحتاج إنترنت.</p>
 </div>
 </section>
@@ -216,40 +231,102 @@ input[type=number]{width:100%;padding:12px;border-radius:10px;border:1px solid #
 <!-- الأذكار -->
 <section class="page" id="page-azkar">
 <div class="card">
-<h2>📿 الأذكار</h2>
+<h2 data-i18n="azkarTitle">📿 الأذكار</h2>
 <div class="row" style="margin-bottom:12px">
-<button class="ghost" onclick="renderAzkar('morning')">الصباح</button>
-<button class="ghost" onclick="renderAzkar('evening')">المساء</button>
-<button class="ghost" onclick="renderAzkar('after')">بعد الصلاة</button>
+<button class="ghost" onclick="renderAzkar('morning')" data-i18n="morning">الصباح</button>
+<button class="ghost" onclick="renderAzkar('evening')" data-i18n="evening">المساء</button>
+<button class="ghost" onclick="renderAzkar('after')" data-i18n="afterPrayer">بعد الصلاة</button>
 </div>
 <div class="row" style="margin-bottom:12px">
-<button class="ghost" onclick="renderAzkar('sleep')">النوم</button>
-<button class="ghost" onclick="renderAzkar('wake')">الاستيقاظ</button>
-<button class="gold" onclick="resetAzkar()">تصفير الكل</button>
+<button class="ghost" onclick="renderAzkar('sleep')" data-i18n="sleep">النوم</button>
+<button class="ghost" onclick="renderAzkar('wake')" data-i18n="wake">الاستيقاظ</button>
+<button class="gold" onclick="resetAzkar()" data-i18n="resetAll">تصفير الكل</button>
 </div>
 <h2 id="azkarTitle"></h2>
 <div id="azkarList"></div>
 </div>
 <div class="card" id="tasbeeh">
-<h2>السبحة الإلكترونية</h2>
+<h2 data-i18n="tasbeehTitle">السبحة الإلكترونية</h2>
 <select id="tasbeehWord"><option>سبحان الله</option><option>الحمد لله</option><option>الله أكبر</option><option>لا إله إلا الله</option><option>أستغفر الله</option><option>اللهم صلِّ على محمد</option></select>
 <div id="tasbeehCount">0</div>
-<button id="tasbeehBtn" onclick="tasbeehTap()">سبِّح</button>
-<div class="row" style="margin-top:12px"><button class="ghost" onclick="tasbeehReset()">تصفير السبحة</button></div>
+<button id="tasbeehBtn" onclick="tasbeehTap()" data-i18n="tasbeehBtn">سبِّح</button>
+<div class="row" style="margin-top:12px"><button class="ghost" onclick="tasbeehReset()" data-i18n="tasbeehReset">تصفير السبحة</button></div>
+</div>
+</section>
+
+<!-- الإعدادات -->
+<section class="page" id="page-settings">
+<div class="card">
+<h2 data-i18n="appearance">🎨 المظهر والألوان</h2>
+<div class="theme-grid" id="themeGrid"></div>
+<p class="small" style="margin-top:10px" data-i18n="appearanceNote">اختر السمة اللي تعجبك، وهتتحفظ وتفضل زي ما هي كل ما تفتح التطبيق.</p>
+</div>
+<div class="card">
+<h2 data-i18n="language">🌐 اللغة</h2>
+<div class="lang-grid" id="langGrid"></div>
+<p class="small" style="margin-top:10px" data-i18n="languageNote">لغة واجهة التطبيق. نص القرآن الكريم والأذكار يفضل بالعربي زي ما هو.</p>
 </div>
 </section>
 
 </main>
 <nav class="tabs">
-<button class="active" onclick="showPage('prayer',this)"><span class="ico">🕌</span>الصلاة</button>
-<button onclick="showPage('quran',this)"><span class="ico">📖</span>القرآن</button>
-<button onclick="showPage('mushaf',this)"><span class="ico">📕</span>المصحف</button>
-<button onclick="showPage('audio',this)"><span class="ico">🎧</span>التلاوة</button>
-<button onclick="showPage('azkar',this)"><span class="ico">📿</span>الأذكار</button>
+<button class="active" onclick="showPage('prayer',this)"><span class="ico">🕌</span><span data-i18n="tabPrayer">الصلاة</span></button>
+<button onclick="showPage('quran',this)"><span class="ico">📖</span><span data-i18n="tabQuran">القرآن</span></button>
+<button onclick="showPage('mushaf',this)"><span class="ico">📕</span><span data-i18n="tabMushaf">المصحف</span></button>
+<button onclick="showPage('audio',this)"><span class="ico">🎧</span><span data-i18n="tabAudio">التلاوة</span></button>
+<button onclick="showPage('azkar',this)"><span class="ico">📿</span><span data-i18n="tabAzkar">الأذكار</span></button>
+<button onclick="showPage('settings',this)"><span class="ico">⚙️</span><span data-i18n="tabSettings">الإعدادات</span></button>
 </nav>
 <audio id="adhanAudio" preload="none" src="https://www.islamcan.com/audio/adhan/azan1.mp3"></audio>
 <audio id="salawatAudio" preload="auto" src="salawat.mp3"></audio>
 <script>
+/* السمات واللغات */
+const THEMES=[
+{id:'green-gold',c1:'#0d2f24',c2:'#d4af37'},
+{id:'black-gold',c1:'#0a0a0a',c2:'#d4af37'},
+{id:'navy-silver',c1:'#0a1628',c2:'#c0c8d4'},
+{id:'brown-beige',c1:'#38291b',c2:'#d9b380'},
+{id:'white-green',c1:'#ffffff',c2:'#1d7a55'},
+{id:'pink',c1:'#fdf3f6',c2:'#c2577f'},
+{id:'purple-gold',c1:'#271a4d',c2:'#d4af37'}];
+const LANGS=[{id:'ar',name:'العربية'},{id:'en',name:'English'},{id:'fr',name:'Français'},{id:'tr',name:'Türkçe'},{id:'ur',name:'اردو'},{id:'id',name:'Bahasa Indonesia'}];
+const LOCALES={ar:'ar-EG',en:'en-US',fr:'fr-FR',tr:'tr-TR',ur:'ur-PK',id:'id-ID'};
+const I18N={
+ar:{subtitle:'الصلاة • القرآن • التلاوة • الأذكار',nextPrayer:'الصلاة القادمة',prayerTimes:'مواقيت الصلاة',gps:'📍 تحديد موقعي',testAdhan:'🔊 تجربة الأذان',calcNote:'طريقة الحساب: الهيئة المصرية العامة للمساحة. الحساب فلكي محلي على جهازك من غير إنترنت.',reminderTitle:'🔔 التذكير بالصلاة',notifEnable:'تفعيل إشعارات الصلاة',adhanSound:'صوت الأذان عند وقت الصلاة',pre10:'تنبيه قبل الصلاة بـ10 دقائق',notifNote:'ملحوظة بصراحة: الإشعارات بتشتغل طول ما التطبيق/الصفحة مفتوحين أو شغالين في الخلفية. لو قفلت التطبيق خالص من الموبايل، المتصفح ممكن ما يبعتش الإشعار — خليه مفتوح أو مثبّت على الشاشة الرئيسية لأحسن نتيجة.',salawatTitle:'ﷺ تذكير الصلاة على النبي',salawatEnable:'تفعيل التذكير الدوري بصوت',salawatEvery:'كل قد إيه؟',every5:'كل 5 دقائق',every15:'كل 15 دقيقة',every30:'كل 30 دقيقة',every60:'كل ساعة',salawatTry:'🔊 جرّب دلوقتي: صلي على النبي',salawatNote:'ملحوظة بصراحة: التذكير بيشتغل طول ما التطبيق مفتوح أو شغال في الخلفية، وبيقول بصوت «صلي على النبي» مع إشعار واهتزاز. لو قفلت التطبيق خالص من الموبايل التذكير هيقف لحد ما تفتحه تاني.',qiblaTitle:'🧭 اتجاه القبلة',compassBtn:'تشغيل البوصلة',duaTitle:'🤲 دعاء اليوم',quranTitle:'📖 القرآن الكريم',searchSurah:'ابحث عن سورة...',bookmark:'🔖 أكمل من آخر موضع',backSurahs:'← السور',listen:'🎧 استمع',prevSurah:'السورة السابقة',nextSurah:'السورة التالية',mushafTitle:'📕 المصحف — مصحف المدينة',pageInput:'رقم الصفحة (1-604)',go:'اذهب',nextPage:'الصفحة التالية ◀',prevPage:'▶ الصفحة السابقة',zoom:'🔍 تكبير',mushafNote:'قلّب بالسحب يمين/شمال على الصفحة، ودوس عليها أو على «تكبير» للتكبير. آخر صفحة بتتحفظ تلقائيًا. صور الصفحات من quran.com (مصحف المدينة، 604 صفحة) وتحتاج إنترنت أول مرة، وبعدين المتصفح بيخزنها.',audioTitle:'🎧 التلاوة بأصوات الشيوخ',searchReciter:'ابحث باسم الشيخ...',nowDefault:'اختر شيخًا وسورة واضغط تشغيل',seekBack:'⏪ 10 ثواني',play:'▶ تشغيل',seekFwd:'10 ثواني ⏩',autoNext:'تشغيل السورة التالية تلقائيًا',azkarTitle:'📿 الأذكار',morning:'الصباح',evening:'المساء',afterPrayer:'بعد الصلاة',sleep:'النوم',wake:'الاستيقاظ',resetAll:'تصفير الكل',tasbeehTitle:'السبحة الإلكترونية',tasbeehBtn:'سبِّح',tasbeehReset:'تصفير السبحة',tabPrayer:'الصلاة',tabQuran:'القرآن',tabMushaf:'المصحف',tabAudio:'التلاوة',tabAzkar:'الأذكار',tabSettings:'الإعدادات',appearance:'🎨 المظهر والألوان',appearanceNote:'اختر السمة اللي تعجبك، وهتتحفظ وتفضل زي ما هي كل ما تفتح التطبيق.',language:'🌐 اللغة',languageNote:'لغة واجهة التطبيق. نص القرآن الكريم والأذكار يفضل بالعربي زي ما هو.',theme_green:'أخضر / دهبي',theme_black:'أسود / دهبي',theme_navy:'كحلي / فضي',theme_brown:'بني / بيج',theme_white:'أبيض / أخضر',theme_pink:'وردي هادي',theme_purple:'بنفسجي / دهبي',p_fajr:'الفجر',p_sunrise:'الشروق',p_dhuhr:'الظهر',p_asr:'العصر',p_maghrib:'المغرب',p_isha:'العشاء',atTime:'الساعة',alertWord:'تنبيه',alexandria:'الإسكندرية',myLocation:'موقعي الحالي',surahWord:'سورة',ayahWord:'آية',makki:'مكية',madani:'مدنية',loading:'جاري التحميل...',needNetSurah:'محتاج إنترنت أول مرة لفتح السورة، وبعدين هتتخزن على جهازك.',loadingReciters:'جاري تحميل قائمة الشيوخ...',favHead:'⭐ المشهورون',allSheikhs:'كل الشيوخ',moshafWord:'مصحف',noReciter:'مفيش شيخ بالاسم ده، جرّب اسم تاني',sheikhWord:'الشيخ',chooseSurahPlay:'اختر سورة واضغط تشغيل',reciterInfo:'التلاوات من mp3quran.net وتحتاج إنترنت. عدد الشيوخ المتاحين:',sheikhsWord:'شيخًا بمصاحفهم ورواياتهم.',notAvailable:'مش متاحة في مصحف الشيخ',tryOther:'ده، جرّب مصحف أو شيخ تاني',pageWord:'صفحة',ofWord:'من',juzWord:'الجزء',pageRange:'رقم الصفحة من 1 لـ604',azkar_morning:'أذكار الصباح',azkar_evening:'أذكار المساء',azkar_after:'أذكار بعد الصلاة',azkar_sleep:'أذكار النوم',azkar_wake:'أذكار الاستيقاظ',countBtn:'عدّ',resetBtn:'تصفير',salawatNextAt:'التذكير الجاي الساعة',everyWord:'كل',minutesWord:'دقيقة',salawatOff:'التذكير مقفول حاليًا',qiblaFrom:'اتجاه القبلة من',fromNorth:'من الشمال',compassHint:'شغّل البوصلة عشان السهم يتحرك مع موبايلك',timeFor:'حان وقت صلاة',in10:'بعد 10 دقائق',getReady:'استعد للصلاة',notifOn:'تم تفعيل إشعارات الصلاة 🕌',noNotifSupport:'المتصفح ده مش بيدعم الإشعارات',adhanNeedNet:'الصوت محتاج إنترنت أول مرة',gpsDone:'تم تحديد موقعك وحساب المواقيت عليه',gpsFail:'ما قدرناش نحدد الموقع، المواقيت على الإسكندرية',gpsNA:'تحديد الموقع مش متاح'},
+en:{subtitle:'Prayer • Quran • Recitation • Azkar',nextPrayer:'Next prayer',prayerTimes:'Prayer times',gps:'📍 My location',testAdhan:'🔊 Test adhan',calcNote:'Calculation method: Egyptian General Authority of Survey. Calculated locally on your device, no internet needed.',reminderTitle:'🔔 Prayer reminder',notifEnable:'Enable prayer notifications',adhanSound:'Adhan sound at prayer time',pre10:'Alert 10 minutes before prayer',notifNote:'Honestly: notifications work while the app/page is open or running in the background. If you fully close the app, the browser may not send the notification — keep it open or installed on your home screen for best results.',salawatTitle:'ﷺ Salawat reminder',salawatEnable:'Enable periodic voice reminder',salawatEvery:'How often?',every5:'Every 5 minutes',every15:'Every 15 minutes',every30:'Every 30 minutes',every60:'Every hour',salawatTry:'🔊 Try now: send blessings',salawatNote:'Honestly: the reminder works while the app is open or running in the background, speaking “send blessings upon the Prophet” with a notification and vibration. If you fully close the app it stops until you reopen it.',qiblaTitle:'🧭 Qibla direction',compassBtn:'Enable compass',duaTitle:'🤲 Dua of the day',quranTitle:'📖 The Holy Quran',searchSurah:'Search for a surah...',bookmark:'🔖 Continue from last place',backSurahs:'← Surahs',listen:'🎧 Listen',prevSurah:'Previous surah',nextSurah:'Next surah',mushafTitle:'📕 Mushaf — Madinah Mushaf',pageInput:'Page number (1-604)',go:'Go',nextPage:'Next page ▶',prevPage:'◀ Previous page',zoom:'🔍 Zoom',mushafNote:'Swipe left/right on the page to turn it, tap it or “Zoom” to enlarge. Your last page is saved automatically. Page images from quran.com (Madinah Mushaf, 604 pages) need internet the first time, then the browser caches them.',audioTitle:'🎧 Recitation by sheikhs',searchReciter:'Search by sheikh name...',nowDefault:'Choose a sheikh and a surah, then press play',seekBack:'⏪ 10 sec',play:'▶ Play',seekFwd:'10 sec ⏩',autoNext:'Auto-play next surah',azkarTitle:'📿 Azkar',morning:'Morning',evening:'Evening',afterPrayer:'After prayer',sleep:'Sleep',wake:'Waking up',resetAll:'Reset all',tasbeehTitle:'Digital tasbeeh',tasbeehBtn:'Count',tasbeehReset:'Reset tasbeeh',tabPrayer:'Prayer',tabQuran:'Quran',tabMushaf:'Mushaf',tabAudio:'Recitation',tabAzkar:'Azkar',tabSettings:'Settings',appearance:'🎨 Appearance & colors',appearanceNote:'Pick the theme you like; it is saved and stays every time you open the app.',language:'🌐 Language',languageNote:'App interface language. The Quran text and azkar stay in Arabic.',theme_green:'Green / Gold',theme_black:'Black / Gold',theme_navy:'Navy / Silver',theme_brown:'Brown / Beige',theme_white:'White / Green',theme_pink:'Soft pink',theme_purple:'Purple / Gold',p_fajr:'Fajr',p_sunrise:'Sunrise',p_dhuhr:'Dhuhr',p_asr:'Asr',p_maghrib:'Maghrib',p_isha:'Isha',atTime:'at',alertWord:'alert',alexandria:'Alexandria',myLocation:'My current location',surahWord:'Surah',ayahWord:'ayahs',makki:'Makki',madani:'Madani',loading:'Loading...',needNetSurah:'Internet is needed the first time you open a surah; after that it is stored on your device.',loadingReciters:'Loading sheikh list...',favHead:'⭐ Famous',allSheikhs:'All sheikhs',moshafWord:'mushaf',noReciter:'No sheikh with that name, try another',sheikhWord:'Sheikh',chooseSurahPlay:'choose a surah and press play',reciterInfo:'Recitations from mp3quran.net, internet required. Available sheikhs:',sheikhsWord:'sheikhs with their mushafs and narrations.',notAvailable:'is not available in Sheikh',tryOther:'’s mushaf, try another mushaf or sheikh',pageWord:'Page',ofWord:'of',juzWord:'Juz',pageRange:'Page number from 1 to 604',azkar_morning:'Morning azkar',azkar_evening:'Evening azkar',azkar_after:'Azkar after prayer',azkar_sleep:'Sleep azkar',azkar_wake:'Waking-up azkar',countBtn:'Count',resetBtn:'Reset',salawatNextAt:'Next reminder at',everyWord:'every',minutesWord:'minutes',salawatOff:'Reminder is currently off',qiblaFrom:'Qibla direction from',fromNorth:'from north',compassHint:'enable the compass so the arrow moves with your phone',timeFor:'Time for',in10:'in 10 minutes',getReady:'Get ready for prayer',notifOn:'Prayer notifications enabled 🕌',noNotifSupport:'This browser does not support notifications',adhanNeedNet:'Sound needs internet the first time',gpsDone:'Your location was set and times calculated for it',gpsFail:'Could not get your location; times are for Alexandria',gpsNA:'Location is not available'},
+fr:{subtitle:'Prière • Coran • Récitation • Azkar',nextPrayer:'Prochaine prière',prayerTimes:'Horaires de prière',gps:'📍 Ma position',testAdhan:'🔊 Tester l’adhan',calcNote:'Méthode de calcul : Autorité générale égyptienne de topographie. Calcul local sur votre appareil, sans internet.',reminderTitle:'🔔 Rappel de prière',notifEnable:'Activer les notifications de prière',adhanSound:'Son de l’adhan à l’heure de la prière',pre10:'Alerte 10 minutes avant la prière',notifNote:'En toute honnêteté : les notifications fonctionnent tant que l’application/page est ouverte ou en arrière-plan. Si vous fermez complètement l’application, le navigateur peut ne pas envoyer la notification.',salawatTitle:'ﷺ Rappel des bénédictions',salawatEnable:'Activer le rappel vocal périodique',salawatEvery:'À quelle fréquence ?',every5:'Toutes les 5 minutes',every15:'Toutes les 15 minutes',every30:'Toutes les 30 minutes',every60:'Toutes les heures',salawatTry:'🔊 Essayer : bénédictions',salawatNote:'Le rappel fonctionne tant que l’application est ouverte ou en arrière-plan, avec voix, notification et vibration. Si vous fermez complètement l’application, il s’arrête jusqu’à la réouverture.',qiblaTitle:'🧭 Direction de la Qibla',compassBtn:'Activer la boussole',duaTitle:'🤲 Invocation du jour',quranTitle:'📖 Le Saint Coran',searchSurah:'Rechercher une sourate...',bookmark:'🔖 Continuer du dernier endroit',backSurahs:'← Sourates',listen:'🎧 Écouter',prevSurah:'Sourate précédente',nextSurah:'Sourate suivante',mushafTitle:'📕 Mushaf — Mushaf de Médine',pageInput:'Numéro de page (1-604)',go:'Aller',nextPage:'Page suivante ▶',prevPage:'◀ Page précédente',zoom:'🔍 Zoom',mushafNote:'Balayez la page pour la tourner, touchez-la ou « Zoom » pour agrandir. Votre dernière page est enregistrée. Images de quran.com (604 pages), internet requis la première fois.',audioTitle:'🎧 Récitation par les cheikhs',searchReciter:'Rechercher un cheikh...',nowDefault:'Choisissez un cheikh et une sourate, puis lecture',seekBack:'⏪ 10 s',play:'▶ Lecture',seekFwd:'10 s ⏩',autoNext:'Lire la sourate suivante automatiquement',azkarTitle:'📿 Azkar',morning:'Matin',evening:'Soir',afterPrayer:'Après la prière',sleep:'Sommeil',wake:'Réveil',resetAll:'Tout réinitialiser',tasbeehTitle:'Tasbeeh numérique',tasbeehBtn:'Compter',tasbeehReset:'Réinitialiser',tabPrayer:'Prière',tabQuran:'Coran',tabMushaf:'Mushaf',tabAudio:'Récitation',tabAzkar:'Azkar',tabSettings:'Réglages',appearance:'🎨 Apparence et couleurs',appearanceNote:'Choisissez votre thème ; il est enregistré à chaque ouverture.',language:'🌐 Langue',languageNote:'Langue de l’interface. Le texte du Coran et les azkar restent en arabe.',theme_green:'Vert / Or',theme_black:'Noir / Or',theme_navy:'Marine / Argent',theme_brown:'Marron / Beige',theme_white:'Blanc / Vert',theme_pink:'Rose doux',theme_purple:'Violet / Or',p_fajr:'Fajr',p_sunrise:'Lever du soleil',p_dhuhr:'Dhuhr',p_asr:'Asr',p_maghrib:'Maghrib',p_isha:'Isha',atTime:'à',alertWord:'alerte',alexandria:'Alexandrie',myLocation:'Ma position actuelle',surahWord:'Sourate',ayahWord:'versets',makki:'Makki',madani:'Madani',loading:'Chargement...',needNetSurah:'Internet requis la première fois ; ensuite la sourate est stockée sur votre appareil.',loadingReciters:'Chargement des cheikhs...',favHead:'⭐ Célèbres',allSheikhs:'Tous les cheikhs',moshafWord:'mushaf',noReciter:'Aucun cheikh de ce nom',sheikhWord:'Cheikh',chooseSurahPlay:'choisissez une sourate et lecture',reciterInfo:'Récitations de mp3quran.net, internet requis. Cheikhs disponibles :',sheikhsWord:'cheikhs avec leurs mushafs.',notAvailable:'n’est pas disponible dans le mushaf du cheikh',tryOther:', essayez un autre',pageWord:'Page',ofWord:'sur',juzWord:'Juz',pageRange:'Page de 1 à 604',azkar_morning:'Azkar du matin',azkar_evening:'Azkar du soir',azkar_after:'Azkar après la prière',azkar_sleep:'Azkar du sommeil',azkar_wake:'Azkar du réveil',countBtn:'Compter',resetBtn:'Réinitialiser',salawatNextAt:'Prochain rappel à',everyWord:'toutes les',minutesWord:'minutes',salawatOff:'Rappel désactivé',qiblaFrom:'Direction de la Qibla depuis',fromNorth:'depuis le nord',compassHint:'activez la boussole',timeFor:'Heure de',in10:'dans 10 minutes',getReady:'Préparez-vous à prier',notifOn:'Notifications activées 🕌',noNotifSupport:'Navigateur sans notifications',adhanNeedNet:'Le son nécessite internet la première fois',gpsDone:'Position définie',gpsFail:'Position introuvable ; horaires d’Alexandrie',gpsNA:'Position non disponible'},
+tr:{subtitle:'Namaz • Kur’an • Tilavet • Zikirler',nextPrayer:'Sonraki namaz',prayerTimes:'Namaz vakitleri',gps:'📍 Konumum',testAdhan:'🔊 Ezanı dene',calcNote:'Hesaplama yöntemi: Mısır Genel Harita Kurumu. Cihazınızda yerel hesaplanır, internet gerekmez.',reminderTitle:'🔔 Namaz hatırlatma',notifEnable:'Namaz bildirimlerini aç',adhanSound:'Namaz vaktinde ezan sesi',pre10:'Namazdan 10 dakika önce uyar',notifNote:'Dürüstçe: bildirimler uygulama/sayfa açık veya arka planda çalışırken gelir. Uygulamayı tamamen kapatırsanız tarayıcı bildirimi göndermeyebilir.',salawatTitle:'ﷺ Salavat hatırlatma',salawatEnable:'Periyodik sesli hatırlatmayı aç',salawatEvery:'Ne sıklıkla?',every5:'Her 5 dakika',every15:'Her 15 dakika',every30:'Her 30 dakika',every60:'Her saat',salawatTry:'🔊 Şimdi dene: salavat getir',salawatNote:'Hatırlatma uygulama açık veya arka plandayken ses, bildirim ve titreşimle çalışır. Uygulamayı tamamen kapatırsanız yeniden açana kadar durur.',qiblaTitle:'🧭 Kıble yönü',compassBtn:'Pusulayı aç',duaTitle:'🤲 Günün duası',quranTitle:'📖 Kur’an-ı Kerim',searchSurah:'Sure ara...',bookmark:'🔖 Kaldığın yerden devam et',backSurahs:'← Sureler',listen:'🎧 Dinle',prevSurah:'Önceki sure',nextSurah:'Sonraki sure',mushafTitle:'📕 Mushaf — Medine Mushafı',pageInput:'Sayfa numarası (1-604)',go:'Git',nextPage:'Sonraki sayfa ▶',prevPage:'◀ Önceki sayfa',zoom:'🔍 Yakınlaştır',mushafNote:'Sayfayı çevirmek için kaydırın, büyütmek için dokunun. Son sayfanız kaydedilir. Sayfa görselleri quran.com (604 sayfa), ilk sefer internet gerekir.',audioTitle:'🎧 Hocalardan tilavet',searchReciter:'Hoca adıyla ara...',nowDefault:'Bir hoca ve sure seçip oynatın',seekBack:'⏪ 10 sn',play:'▶ Oynat',seekFwd:'10 sn ⏩',autoNext:'Sonraki sureyi otomatik oynat',azkarTitle:'📿 Zikirler',morning:'Sabah',evening:'Akşam',afterPrayer:'Namaz sonrası',sleep:'Uyku',wake:'Uyanma',resetAll:'Tümünü sıfırla',tasbeehTitle:'Dijital tesbih',tasbeehBtn:'Say',tasbeehReset:'Tesbihi sıfırla',tabPrayer:'Namaz',tabQuran:'Kur’an',tabMushaf:'Mushaf',tabAudio:'Tilavet',tabAzkar:'Zikirler',tabSettings:'Ayarlar',appearance:'🎨 Görünüm ve renkler',appearanceNote:'Beğendiğiniz temayı seçin; kaydedilir ve her açılışta kalır.',language:'🌐 Dil',languageNote:'Uygulama arayüz dili. Kur’an metni ve zikirler Arapça kalır.',theme_green:'Yeşil / Altın',theme_black:'Siyah / Altın',theme_navy:'Lacivert / Gümüş',theme_brown:'Kahve / Bej',theme_white:'Beyaz / Yeşil',theme_pink:'Yumuşak pembe',theme_purple:'Mor / Altın',p_fajr:'İmsak',p_sunrise:'Güneş',p_dhuhr:'Öğle',p_asr:'İkindi',p_maghrib:'Akşam',p_isha:'Yatsı',atTime:'saat',alertWord:'uyarı',alexandria:'İskenderiye',myLocation:'Mevcut konumum',surahWord:'Sure',ayahWord:'ayet',makki:'Mekki',madani:'Medeni',loading:'Yükleniyor...',needNetSurah:'İlk açılışta internet gerekir; sonra cihazınızda saklanır.',loadingReciters:'Hoca listesi yükleniyor...',favHead:'⭐ Meşhurlar',allSheikhs:'Tüm hocalar',moshafWord:'mushaf',noReciter:'Bu isimde hoca yok',sheikhWord:'Hoca',chooseSurahPlay:'bir sure seçip oynatın',reciterInfo:'Tilavetler mp3quran.net, internet gerekir. Mevcut hocalar:',sheikhsWord:'hoca, mushaflarıyla.',notAvailable:'bu hocanın mushafında yok:',tryOther:'başka birini deneyin',pageWord:'Sayfa',ofWord:'/',juzWord:'Cüz',pageRange:'Sayfa 1-604 arası',azkar_morning:'Sabah zikirleri',azkar_evening:'Akşam zikirleri',azkar_after:'Namaz sonrası zikirler',azkar_sleep:'Uyku zikirleri',azkar_wake:'Uyanma zikirleri',countBtn:'Say',resetBtn:'Sıfırla',salawatNextAt:'Sonraki hatırlatma',everyWord:'her',minutesWord:'dakika',salawatOff:'Hatırlatma kapalı',qiblaFrom:'Kıble yönü:',fromNorth:'kuzeyden',compassHint:'pusulayı açın',timeFor:'Vakit geldi:',in10:'10 dakika sonra',getReady:'Namaza hazırlanın',notifOn:'Bildirimler açıldı 🕌',noNotifSupport:'Tarayıcı bildirim desteklemiyor',adhanNeedNet:'Ses ilk sefer internet ister',gpsDone:'Konum ayarlandı',gpsFail:'Konum bulunamadı; İskenderiye vakitleri',gpsNA:'Konum yok'},
+ur:{subtitle:'نماز • قرآن • تلاوت • اذکار',nextPrayer:'اگلی نماز',prayerTimes:'نماز کے اوقات',gps:'📍 میرا مقام',testAdhan:'🔊 اذان آزمائیں',calcNote:'حساب کا طریقہ: مصری جنرل سروے اتھارٹی۔ آپ کے آلے پر مقامی حساب، انٹرنیٹ درکار نہیں۔',reminderTitle:'🔔 نماز کی یاد دہانی',notifEnable:'نماز کی اطلاعات فعال کریں',adhanSound:'نماز کے وقت اذان کی آواز',pre10:'نماز سے 10 منٹ پہلے اطلاع',notifNote:'سچ یہ ہے: اطلاعات تب آتی ہیں جب ایپ/صفحہ کھلا ہو یا پس منظر میں چل رہا ہو۔ ایپ مکمل بند کرنے پر براؤزر اطلاع نہ بھیج سکے۔',salawatTitle:'ﷺ درود کی یاد دہانی',salawatEnable:'وقفے وقفے سے آواز والی یاد دہانی',salawatEvery:'کتنے وقفے سے؟',every5:'ہر 5 منٹ',every15:'ہر 15 منٹ',every30:'ہر 30 منٹ',every60:'ہر گھنٹہ',salawatTry:'🔊 ابھی آزمائیں: درود پڑھیں',salawatNote:'یاد دہانی ایپ کھلا یا پس منظر میں ہونے پر آواز، اطلاع اور وائبریشن کے ساتھ آتی ہے۔ ایپ مکمل بند کرنے پر رک جاتی ہے۔',qiblaTitle:'🧭 قبلے کی سمت',compassBtn:'کمپاس چلائیں',duaTitle:'🤲 آج کی دعا',quranTitle:'📖 قرآن کریم',searchSurah:'سورت تلاش کریں...',bookmark:'🔖 آخری جگہ سے جاری رکھیں',backSurahs:'← سورتیں',listen:'🎧 سنیں',prevSurah:'پچھلی سورت',nextSurah:'اگلی سورت',mushafTitle:'📕 مصحف — مدینہ مصحف',pageInput:'صفحہ نمبر (1-604)',go:'جائیں',nextPage:'اگلا صفحہ ◀',prevPage:'▶ پچھلا صفحہ',zoom:'🔍 بڑا کریں',mushafNote:'صفحہ پلٹنے کے لیے سوائپ کریں، بڑا کرنے کے لیے چھوئیں۔ آخری صفحہ محفوظ رہتا ہے۔ صفحات quran.com سے (604 صفحے)، پہلی بار انٹرنیٹ درکار ہے۔',audioTitle:'🎧 مشائخ کی تلاوت',searchReciter:'شیخ کے نام سے تلاش...',nowDefault:'شیخ اور سورت منتخب کر کے چلائیں',seekBack:'⏪ 10 سیکنڈ',play:'▶ چلائیں',seekFwd:'10 سیکنڈ ⏩',autoNext:'اگلی سورت خودکار چلائیں',azkarTitle:'📿 اذکار',morning:'صبح',evening:'شام',afterPrayer:'نماز کے بعد',sleep:'سونے کے',wake:'جاگنے کے',resetAll:'سب صفر کریں',tasbeehTitle:'ڈیجیٹل تسبیح',tasbeehBtn:'گنیں',tasbeehReset:'تسبیح صفر کریں',tabPrayer:'نماز',tabQuran:'قرآن',tabMushaf:'مصحف',tabAudio:'تلاوت',tabAzkar:'اذکار',tabSettings:'ترتیبات',appearance:'🎨 ظاہری شکل اور رنگ',appearanceNote:'پسندیدہ تھیم منتخب کریں؛ محفوظ رہے گی۔',language:'🌐 زبان',languageNote:'ایپ انٹرفیس کی زبان۔ قرآن اور اذکار عربی میں رہیں گے۔',theme_green:'سبز / سنہرا',theme_black:'سیاہ / سنہرا',theme_navy:'نیلا / چاندی',theme_brown:'بھورا / بیج',theme_white:'سفید / سبز',theme_pink:'ہلکا گلابی',theme_purple:'جامنی / سنہرا',p_fajr:'فجر',p_sunrise:'طلوع آفتاب',p_dhuhr:'ظہر',p_asr:'عصر',p_maghrib:'مغرب',p_isha:'عشاء',atTime:'وقت',alertWord:'اطلاع',alexandria:'اسکندریہ',myLocation:'میرا موجودہ مقام',surahWord:'سورت',ayahWord:'آیات',makki:'مکی',madani:'مدنی',loading:'لوڈ ہو رہا ہے...',needNetSurah:'پہلی بار انٹرنیٹ درکار ہے؛ بعد میں آلے پر محفوظ رہے گی۔',loadingReciters:'مشائخ کی فہرست لوڈ ہو رہی ہے...',favHead:'⭐ مشہور',allSheikhs:'تمام مشائخ',moshafWord:'مصحف',noReciter:'اس نام کا شیخ نہیں',sheikhWord:'شیخ',chooseSurahPlay:'سورت منتخب کر کے چلائیں',reciterInfo:'تلاوت mp3quran.net سے، انٹرنیٹ درکار۔ دستیاب مشائخ:',sheikhsWord:'مشائخ اپنے مصاحف کے ساتھ۔',notAvailable:'اس شیخ کے مصحف میں دستیاب نہیں:',tryOther:'دوسرا آزمائیں',pageWord:'صفحہ',ofWord:'از',juzWord:'جز',pageRange:'صفحہ 1 تا 604',azkar_morning:'صبح کے اذکار',azkar_evening:'شام کے اذکار',azkar_after:'نماز کے بعد کے اذکار',azkar_sleep:'سونے کے اذکار',azkar_wake:'جاگنے کے اذکار',countBtn:'گنیں',resetBtn:'صفر',salawatNextAt:'اگلی یاد دہانی',everyWord:'ہر',minutesWord:'منٹ',salawatOff:'یاد دہانی بند ہے',qiblaFrom:'قبلے کی سمت از',fromNorth:'شمال سے',compassHint:'کمپاس چلائیں',timeFor:'نماز کا وقت:',in10:'10 منٹ میں',getReady:'نماز کی تیاری کریں',notifOn:'اطلاعات فعال ہو گئیں 🕌',noNotifSupport:'براؤزر اطلاعات سپورٹ نہیں کرتا',adhanNeedNet:'آواز کے لیے پہلی بار انٹرنیٹ درکار',gpsDone:'مقام مقرر ہو گیا',gpsFail:'مقام نہ ملا؛ اسکندریہ کے اوقات',gpsNA:'مقام دستیاب نہیں'},
+id:{subtitle:'Salat • Quran • Tilawah • Zikir',nextPrayer:'Salat berikutnya',prayerTimes:'Jadwal salat',gps:'📍 Lokasi saya',testAdhan:'🔊 Tes azan',calcNote:'Metode perhitungan: Egyptian General Authority of Survey. Dihitung lokal di perangkat Anda, tanpa internet.',reminderTitle:'🔔 Pengingat salat',notifEnable:'Aktifkan notifikasi salat',adhanSound:'Suara azan saat waktu salat',pre10:'Peringatan 10 menit sebelum salat',notifNote:'Jujur saja: notifikasi bekerja saat aplikasi/halaman terbuka atau berjalan di latar belakang. Jika aplikasi ditutup sepenuhnya, browser mungkin tidak mengirim notifikasi.',salawatTitle:'ﷺ Pengingat selawat',salawatEnable:'Aktifkan pengingat suara berkala',salawatEvery:'Seberapa sering?',every5:'Setiap 5 menit',every15:'Setiap 15 menit',every30:'Setiap 30 menit',every60:'Setiap jam',salawatTry:'🔊 Coba sekarang: berselawat',salawatNote:'Pengingat bekerja saat aplikasi terbuka atau di latar belakang, dengan suara, notifikasi, dan getaran. Jika aplikasi ditutup sepenuhnya, pengingat berhenti.',qiblaTitle:'🧭 Arah kiblat',compassBtn:'Aktifkan kompas',duaTitle:'🤲 Doa hari ini',quranTitle:'📖 Al-Quran',searchSurah:'Cari surah...',bookmark:'🔖 Lanjut dari tempat terakhir',backSurahs:'← Surah',listen:'🎧 Dengarkan',prevSurah:'Surah sebelumnya',nextSurah:'Surah berikutnya',mushafTitle:'📕 Mushaf — Mushaf Madinah',pageInput:'Nomor halaman (1-604)',go:'Pergi',nextPage:'Halaman berikutnya ▶',prevPage:'◀ Halaman sebelumnya',zoom:'🔍 Perbesar',mushafNote:'Geser halaman untuk membaliknya, ketuk untuk memperbesar. Halaman terakhir tersimpan. Gambar dari quran.com (604 halaman), internet diperlukan pertama kali.',audioTitle:'🎧 Tilawah para syekh',searchReciter:'Cari nama syekh...',nowDefault:'Pilih syekh dan surah, lalu putar',seekBack:'⏪ 10 dtk',play:'▶ Putar',seekFwd:'10 dtk ⏩',autoNext:'Putar surah berikutnya otomatis',azkarTitle:'📿 Zikir',morning:'Pagi',evening:'Petang',afterPrayer:'Setelah salat',sleep:'Tidur',wake:'Bangun',resetAll:'Atur ulang semua',tasbeehTitle:'Tasbih digital',tasbeehBtn:'Hitung',tasbeehReset:'Atur ulang tasbih',tabPrayer:'Salat',tabQuran:'Quran',tabMushaf:'Mushaf',tabAudio:'Tilawah',tabAzkar:'Zikir',tabSettings:'Pengaturan',appearance:'🎨 Tampilan & warna',appearanceNote:'Pilih tema yang Anda suka; tersimpan setiap membuka aplikasi.',language:'🌐 Bahasa',languageNote:'Bahasa antarmuka aplikasi. Teks Quran dan zikir tetap bahasa Arab.',theme_green:'Hijau / Emas',theme_black:'Hitam / Emas',theme_navy:'Navy / Perak',theme_brown:'Cokelat / Beige',theme_white:'Putih / Hijau',theme_pink:'Merah muda lembut',theme_purple:'Ungu / Emas',p_fajr:'Subuh',p_sunrise:'Terbit',p_dhuhr:'Zuhur',p_asr:'Asar',p_maghrib:'Magrib',p_isha:'Isya',atTime:'pukul',alertWord:'peringatan',alexandria:'Iskandariah',myLocation:'Lokasi saya saat ini',surahWord:'Surah',ayahWord:'ayat',makki:'Makkiyah',madani:'Madaniyah',loading:'Memuat...',needNetSurah:'Internet diperlukan pertama kali; setelah itu tersimpan di perangkat Anda.',loadingReciters:'Memuat daftar syekh...',favHead:'⭐ Terkenal',allSheikhs:'Semua syekh',moshafWord:'mushaf',noReciter:'Tidak ada syekh dengan nama itu',sheikhWord:'Syekh',chooseSurahPlay:'pilih surah dan putar',reciterInfo:'Tilawah dari mp3quran.net, perlu internet. Syekh tersedia:',sheikhsWord:'syekh dengan mushafnya.',notAvailable:'tidak tersedia di mushaf Syekh',tryOther:', coba yang lain',pageWord:'Halaman',ofWord:'dari',juzWord:'Juz',pageRange:'Halaman 1-604',azkar_morning:'Zikir pagi',azkar_evening:'Zikir petang',azkar_after:'Zikir setelah salat',azkar_sleep:'Zikir tidur',azkar_wake:'Zikir bangun',countBtn:'Hitung',resetBtn:'Atur ulang',salawatNextAt:'Pengingat berikutnya pukul',everyWord:'setiap',minutesWord:'menit',salawatOff:'Pengingat mati',qiblaFrom:'Arah kiblat dari',fromNorth:'dari utara',compassHint:'aktifkan kompas',timeFor:'Waktu salat',in10:'dalam 10 menit',getReady:'Bersiaplah salat',notifOn:'Notifikasi aktif 🕌',noNotifSupport:'Browser tidak mendukung notifikasi',adhanNeedNet:'Suara perlu internet pertama kali',gpsDone:'Lokasi diatur',gpsFail:'Lokasi tidak ditemukan; jadwal Iskandariah',gpsNA:'Lokasi tidak tersedia'}
+};
+let curLang=localStorage.getItem('bp_lang')||'ar';
+let curTheme=localStorage.getItem('bp_theme')||'green-gold';
+function t(k){return (I18N[curLang]&&I18N[curLang][k])||I18N.ar[k]||k}
+function cityLabel(){return loc.city==='الإسكندرية'?t('alexandria'):loc.city==='موقعي الحالي'?t('myLocation'):loc.city}
+function applyTheme(id){curTheme=id;document.documentElement.dataset.theme=id;localStorage.setItem('bp_theme',id);
+const meta=document.querySelector('meta[name=theme-color]');const th=THEMES.find(x=>x.id===id);if(meta&&th)meta.content=th.c1;
+document.querySelectorAll('.theme-opt').forEach(el=>el.classList.toggle('selected',el.dataset.theme===id))}
+function renderThemes(){const g=document.getElementById('themeGrid');if(!g)return;g.innerHTML='';
+const keys={ 'green-gold':'theme_green','black-gold':'theme_black','navy-silver':'theme_navy','brown-beige':'theme_brown','white-green':'theme_white','pink':'theme_pink','purple-gold':'theme_purple'};
+THEMES.forEach(th=>{const d=document.createElement('button');d.className='theme-opt'+(th.id===curTheme?' selected':'');d.dataset.theme=th.id;
+d.innerHTML='<span class="dots"><span class="dot" style="background:'+th.c1+'"></span><span class="dot" style="background:'+th.c2+'"></span></span>'+t(keys[th.id]);
+d.onclick=()=>applyTheme(th.id);g.appendChild(d)})}
+function renderLangs(){const g=document.getElementById('langGrid');if(!g)return;g.innerHTML='';
+LANGS.forEach(l=>{const d=document.createElement('button');d.className='lang-opt'+(l.id===curLang?' selected':'');d.textContent=l.name;d.onclick=()=>setLang(l.id);g.appendChild(d)})}
+let appReady=false;
+function setLang(id){curLang=id;localStorage.setItem('bp_lang',id);applyLang()}
+function applyLang(){
+document.documentElement.lang=curLang;
+document.documentElement.dir=(curLang==='ar'||curLang==='ur')?'rtl':'ltr';
+document.querySelectorAll('[data-i18n]').forEach(el=>{el.textContent=t(el.dataset.i18n)});
+document.querySelectorAll('[data-i18n-ph]').forEach(el=>{el.placeholder=t(el.dataset.i18nPh)});
+renderThemes();renderLangs();
+try{document.getElementById('hijri').textContent=new Intl.DateTimeFormat(LOCALES[curLang]+'-u-ca-islamic',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date())}catch(e){}
+if(appReady){renderPrayers();renderSurahs();if(ALL_RECITERS.length){renderReciters();
+document.getElementById('reciterCount').textContent=t('reciterInfo')+' '+ALL_RECITERS.length+' '+t('sheikhsWord')}
+buildMushafSelects();showMushafPage(mushafPage);renderAzkar(window._azkarKey||'morning');renderSalawatNext();
+const ss=document.getElementById('audioSurahSelect');if(ss&&ss.options.length){const v=ss.value;ss.innerHTML='';SURAHS.forEach(s=>{const o=document.createElement('option');o.value=s.n;o.textContent=s.n+' - '+t('surahWord')+' '+s.name;ss.appendChild(o)});ss.value=v}}}
+
 const SURAHS=[{"n": 1, "name": "ٱلْفَاتِحَةِ", "ayahs": 7, "rev": "مكية"}, {"n": 2, "name": "البَقَرَةِ", "ayahs": 286, "rev": "مدنية"}, {"n": 3, "name": "آلِ عِمۡرَانَ", "ayahs": 200, "rev": "مدنية"}, {"n": 4, "name": "النِّسَاءِ", "ayahs": 176, "rev": "مدنية"}, {"n": 5, "name": "المَائـِدَةِ", "ayahs": 120, "rev": "مدنية"}, {"n": 6, "name": "الأَنۡعَامِ", "ayahs": 165, "rev": "مكية"}, {"n": 7, "name": "الأَعۡرَافِ", "ayahs": 206, "rev": "مكية"}, {"n": 8, "name": "الأَنفَالِ", "ayahs": 75, "rev": "مدنية"}, {"n": 9, "name": "التَّوۡبَةِ", "ayahs": 129, "rev": "مدنية"}, {"n": 10, "name": "يُونُسَ", "ayahs": 109, "rev": "مكية"}, {"n": 11, "name": "هُودٍ", "ayahs": 123, "rev": "مكية"}, {"n": 12, "name": "يُوسُفَ", "ayahs": 111, "rev": "مكية"}, {"n": 13, "name": "الرَّعۡدِ", "ayahs": 43, "rev": "مدنية"}, {"n": 14, "name": "إِبۡرَاهِيمَ", "ayahs": 52, "rev": "مكية"}, {"n": 15, "name": "الحِجۡرِ", "ayahs": 99, "rev": "مكية"}, {"n": 16, "name": "النَّحۡلِ", "ayahs": 128, "rev": "مكية"}, {"n": 17, "name": "الإِسۡرَاءِ", "ayahs": 111, "rev": "مكية"}, {"n": 18, "name": "الكَهۡفِ", "ayahs": 110, "rev": "مكية"}, {"n": 19, "name": "مَرۡيَمَ", "ayahs": 98, "rev": "مكية"}, {"n": 20, "name": "طه", "ayahs": 135, "rev": "مكية"}, {"n": 21, "name": "الأَنبِيَاءِ", "ayahs": 112, "rev": "مكية"}, {"n": 22, "name": "الحَجِّ", "ayahs": 78, "rev": "مدنية"}, {"n": 23, "name": "المُؤۡمِنُونَ", "ayahs": 118, "rev": "مكية"}, {"n": 24, "name": "النُّورِ", "ayahs": 64, "rev": "مدنية"}, {"n": 25, "name": "الفُرۡقَانِ", "ayahs": 77, "rev": "مكية"}, {"n": 26, "name": "الشُّعَرَاءِ", "ayahs": 227, "rev": "مكية"}, {"n": 27, "name": "النَّمۡلِ", "ayahs": 93, "rev": "مكية"}, {"n": 28, "name": "القَصَصِ", "ayahs": 88, "rev": "مكية"}, {"n": 29, "name": "العَنكَبُوتِ", "ayahs": 69, "rev": "مكية"}, {"n": 30, "name": "الرُّومِ", "ayahs": 60, "rev": "مكية"}, {"n": 31, "name": "لُقۡمَانَ", "ayahs": 34, "rev": "مكية"}, {"n": 32, "name": "السَّجۡدَةِ", "ayahs": 30, "rev": "مكية"}, {"n": 33, "name": "الأَحۡزَابِ", "ayahs": 73, "rev": "مدنية"}, {"n": 34, "name": "سَبَإٍ", "ayahs": 54, "rev": "مكية"}, {"n": 35, "name": "فَاطِرٍ", "ayahs": 45, "rev": "مكية"}, {"n": 36, "name": "يسٓ", "ayahs": 83, "rev": "مكية"}, {"n": 37, "name": "الصَّافَّاتِ", "ayahs": 182, "rev": "مكية"}, {"n": 38, "name": "صٓ", "ayahs": 88, "rev": "مكية"}, {"n": 39, "name": "الزُّمَرِ", "ayahs": 75, "rev": "مكية"}, {"n": 40, "name": "غَافِرٍ", "ayahs": 85, "rev": "مكية"}, {"n": 41, "name": "فُصِّلَتۡ", "ayahs": 54, "rev": "مكية"}, {"n": 42, "name": "الشُّورَىٰ", "ayahs": 53, "rev": "مكية"}, {"n": 43, "name": "الزُّخۡرُفِ", "ayahs": 89, "rev": "مكية"}, {"n": 44, "name": "الدُّخَانِ", "ayahs": 59, "rev": "مكية"}, {"n": 45, "name": "الجَاثِيَةِ", "ayahs": 37, "rev": "مكية"}, {"n": 46, "name": "الأَحۡقَافِ", "ayahs": 35, "rev": "مكية"}, {"n": 47, "name": "مُحَمَّدٍ", "ayahs": 38, "rev": "مدنية"}, {"n": 48, "name": "الفَتۡحِ", "ayahs": 29, "rev": "مدنية"}, {"n": 49, "name": "الحُجُرَاتِ", "ayahs": 18, "rev": "مدنية"}, {"n": 50, "name": "قٓ", "ayahs": 45, "rev": "مكية"}, {"n": 51, "name": "الذَّارِيَاتِ", "ayahs": 60, "rev": "مكية"}, {"n": 52, "name": "الطُّورِ", "ayahs": 49, "rev": "مكية"}, {"n": 53, "name": "النَّجۡمِ", "ayahs": 62, "rev": "مكية"}, {"n": 54, "name": "القَمَرِ", "ayahs": 55, "rev": "مكية"}, {"n": 55, "name": "الرَّحۡمَٰن", "ayahs": 78, "rev": "مدنية"}, {"n": 56, "name": "الوَاقِعَةِ", "ayahs": 96, "rev": "مكية"}, {"n": 57, "name": "الحَدِيدِ", "ayahs": 29, "rev": "مدنية"}, {"n": 58, "name": "المُجَادلَةِ", "ayahs": 22, "rev": "مدنية"}, {"n": 59, "name": "الحَشۡرِ", "ayahs": 24, "rev": "مدنية"}, {"n": 60, "name": "المُمۡتَحنَةِ", "ayahs": 13, "rev": "مدنية"}, {"n": 61, "name": "الصَّفِّ", "ayahs": 14, "rev": "مدنية"}, {"n": 62, "name": "الجُمُعَةِ", "ayahs": 11, "rev": "مدنية"}, {"n": 63, "name": "المُنَافِقُونَ", "ayahs": 11, "rev": "مدنية"}, {"n": 64, "name": "التَّغَابُنِ", "ayahs": 18, "rev": "مدنية"}, {"n": 65, "name": "الطَّلَاقِ", "ayahs": 12, "rev": "مدنية"}, {"n": 66, "name": "التَّحۡرِيمِ", "ayahs": 12, "rev": "مدنية"}, {"n": 67, "name": "المُلۡكِ", "ayahs": 30, "rev": "مكية"}, {"n": 68, "name": "القَلَمِ", "ayahs": 52, "rev": "مكية"}, {"n": 69, "name": "الحَاقَّةِ", "ayahs": 52, "rev": "مكية"}, {"n": 70, "name": "المَعَارِجِ", "ayahs": 44, "rev": "مكية"}, {"n": 71, "name": "نُوحٍ", "ayahs": 28, "rev": "مكية"}, {"n": 72, "name": "الجِنِّ", "ayahs": 28, "rev": "مكية"}, {"n": 73, "name": "المُزَّمِّلِ", "ayahs": 20, "rev": "مكية"}, {"n": 74, "name": "المُدَّثِّرِ", "ayahs": 56, "rev": "مكية"}, {"n": 75, "name": "القِيَامَةِ", "ayahs": 40, "rev": "مكية"}, {"n": 76, "name": "الإِنسَانِ", "ayahs": 31, "rev": "مدنية"}, {"n": 77, "name": "المُرۡسَلَاتِ", "ayahs": 50, "rev": "مكية"}, {"n": 78, "name": "النَّبَإِ", "ayahs": 40, "rev": "مكية"}, {"n": 79, "name": "النَّازِعَاتِ", "ayahs": 46, "rev": "مكية"}, {"n": 80, "name": "عَبَسَ", "ayahs": 42, "rev": "مكية"}, {"n": 81, "name": "التَّكۡوِيرِ", "ayahs": 29, "rev": "مكية"}, {"n": 82, "name": "الانفِطَارِ", "ayahs": 19, "rev": "مكية"}, {"n": 83, "name": "المُطَفِّفِينَ", "ayahs": 36, "rev": "مكية"}, {"n": 84, "name": "الانشِقَاقِ", "ayahs": 25, "rev": "مكية"}, {"n": 85, "name": "البُرُوجِ", "ayahs": 22, "rev": "مكية"}, {"n": 86, "name": "الطَّارِقِ", "ayahs": 17, "rev": "مكية"}, {"n": 87, "name": "الأَعۡلَىٰ", "ayahs": 19, "rev": "مكية"}, {"n": 88, "name": "الغَاشِيَةِ", "ayahs": 26, "rev": "مكية"}, {"n": 89, "name": "الفَجۡرِ", "ayahs": 30, "rev": "مكية"}, {"n": 90, "name": "البَلَدِ", "ayahs": 20, "rev": "مكية"}, {"n": 91, "name": "الشَّمۡسِ", "ayahs": 15, "rev": "مكية"}, {"n": 92, "name": "اللَّيۡلِ", "ayahs": 21, "rev": "مكية"}, {"n": 93, "name": "الضُّحَىٰ", "ayahs": 11, "rev": "مكية"}, {"n": 94, "name": "الشَّرۡحِ", "ayahs": 8, "rev": "مكية"}, {"n": 95, "name": "التِّينِ", "ayahs": 8, "rev": "مكية"}, {"n": 96, "name": "العَلَقِ", "ayahs": 19, "rev": "مكية"}, {"n": 97, "name": "القَدۡرِ", "ayahs": 5, "rev": "مكية"}, {"n": 98, "name": "البَيِّنَةِ", "ayahs": 8, "rev": "مدنية"}, {"n": 99, "name": "الزَّلۡزَلَةِ", "ayahs": 8, "rev": "مدنية"}, {"n": 100, "name": "العَادِيَاتِ", "ayahs": 11, "rev": "مكية"}, {"n": 101, "name": "القَارِعَةِ", "ayahs": 11, "rev": "مكية"}, {"n": 102, "name": "التَّكَاثُرِ", "ayahs": 8, "rev": "مكية"}, {"n": 103, "name": "العَصۡرِ", "ayahs": 3, "rev": "مكية"}, {"n": 104, "name": "الهُمَزَةِ", "ayahs": 9, "rev": "مكية"}, {"n": 105, "name": "الفِيلِ", "ayahs": 5, "rev": "مكية"}, {"n": 106, "name": "قُرَيۡشٍ", "ayahs": 4, "rev": "مكية"}, {"n": 107, "name": "المَاعُونِ", "ayahs": 7, "rev": "مكية"}, {"n": 108, "name": "الكَوۡثَرِ", "ayahs": 3, "rev": "مكية"}, {"n": 109, "name": "الكَافِرُونَ", "ayahs": 6, "rev": "مكية"}, {"n": 110, "name": "النَّصۡرِ", "ayahs": 3, "rev": "مدنية"}, {"n": 111, "name": "المَسَدِ", "ayahs": 5, "rev": "مكية"}, {"n": 112, "name": "الإِخۡلَاصِ", "ayahs": 4, "rev": "مكية"}, {"n": 113, "name": "الفَلَقِ", "ayahs": 5, "rev": "مكية"}, {"n": 114, "name": "النَّاسِ", "ayahs": 6, "rev": "مكية"}];
 const FAV_IDS=[123,51,102,30,112,118,54,31,92,253];
 const FALLBACK_RECITERS=[
@@ -287,10 +364,10 @@ t.maghrib=noon+hourAngle(0.833,lat,decl);
 t.isha=noon+hourAngle(17.5,lat,decl);
 const out={};for(const k in t){const d=new Date(date);d.setHours(0,0,0,0);d.setMinutes(Math.round(t[k]*60));out[k]=d}
 return out}
-function fmt(d){return d.toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'})}
+function fmt(d){return d.toLocaleTimeString(LOCALES[curLang],{hour:'2-digit',minute:'2-digit'})}
 function renderPrayers(){
 todayTimes=prayerTimes(new Date(),loc.lat,loc.lng);
-document.getElementById('cityName').textContent=loc.city;
+document.getElementById('cityName').textContent=cityLabel();
 const now=new Date();let current=null,next=null;
 for(const[k]of PRAYERS){if(todayTimes[k]<=now)current=k;else if(!next)next=k}
 if(!next){const tom=prayerTimes(new Date(now.getTime()+86400000),loc.lat,loc.lng);next='fajr';todayTimes._nextFajr=tom.fajr}
@@ -298,11 +375,11 @@ const list=document.getElementById('prayerList');list.innerHTML='';
 for(const[k,name]of PRAYERS){
 const div=document.createElement('div');div.className='prayer'+(k===current?' current':'');
 const on=settings.prayers[k]!==false;
-div.innerHTML='<span>'+name+'</span><span class="time">'+fmt(todayTimes[k])+'</span>'+(k!=='sunrise'?'<label><input type="checkbox" '+(on?'checked':'')+' onchange="togglePrayer(\''+k+'\',this.checked)"> تنبيه</label>':'<span></span>');
+div.innerHTML='<span>'+t('p_'+k)+'</span><span class="time">'+fmt(todayTimes[k])+'</span>'+(k!=='sunrise'?'<label><input type="checkbox" '+(on?'checked':'')+' onchange="togglePrayer(\''+k+'\',this.checked)">'+' '+t('alertWord')+'</label>':'<span></span>');
 list.appendChild(div)}
 const nextTime=next==='fajr'&&todayTimes._nextFajr?todayTimes._nextFajr:todayTimes[next];
-document.getElementById('nextName').textContent=PRAYERS.find(p=>p[0]===next)[1];
-document.getElementById('nextAt').textContent='الساعة '+fmt(nextTime);
+document.getElementById('nextName').textContent=t('p_'+next);
+document.getElementById('nextAt').textContent=t('atTime')+' '+fmt(nextTime);
 window._next={key:next,time:nextTime};
 updateQibla()}
 function tick(){
@@ -317,13 +394,13 @@ if(!settings.notif)return;
 for(const[k,name]of PRAYERS){if(k==='sunrise'||settings.prayers[k]===false)continue;
 const t=todayTimes[k];if(!t)continue;
 const key=k+now.toDateString();
-if(Math.abs(now-t)<30000&&!fired[key]){fired[key]=1;notify('حان وقت صلاة '+name,'الصلاة خير من النوم — '+fmt(t));if(settings.adhan)document.getElementById('adhanAudio').play().catch(()=>{})}
-if(settings.pre&&Math.abs(now-(t-600000))<30000&&!fired[key+'pre']){fired[key+'pre']=1;notify('صلاة '+name+' بعد 10 دقائق','استعد للصلاة — '+fmt(t))}}}
+if(Math.abs(now-t)<30000&&!fired[key]){fired[key]=1;notify(t('timeFor')+' '+t('p_'+k),fmt(t));if(settings.adhan)document.getElementById('adhanAudio').play().catch(()=>{})}
+if(settings.pre&&Math.abs(now-(t-600000))<30000&&!fired[key+'pre']){fired[key+'pre']=1;notify(t('p_'+k)+' '+t('in10'),t('getReady')+' — '+fmt(t))}}}
 /* تذكير الصلاة على النبي ﷺ */
 let salawat=JSON.parse(localStorage.getItem('bp_salawat')||'{"on":false,"mins":15,"next":0}');
 function saveSalawat(){localStorage.setItem('bp_salawat',JSON.stringify(salawat));renderSalawatNext()}
 function renderSalawatNext(){const el=document.getElementById('salawatNext');if(!el)return;
-el.textContent=salawat.on&&salawat.next?('التذكير الجاي الساعة '+fmt(new Date(salawat.next))+' — كل '+salawat.mins+' دقيقة'):'التذكير مقفول حاليًا'}
+el.textContent=salawat.on&&salawat.next?(t('salawatNextAt')+' '+fmt(new Date(salawat.next))+' — '+t('everyWord')+' '+salawat.mins+' '+t('minutesWord')):t('salawatOff')}
 function toggleSalawat(el){salawat.on=el.checked;
 if(salawat.on){if('Notification'in window&&Notification.permission==='default')Notification.requestPermission();
 salawat.next=Date.now()+salawat.mins*60000}else salawat.next=0;
@@ -346,14 +423,14 @@ speechSynthesis.cancel();speechSynthesis.speak(u);spoken=true;
 setTimeout(()=>{if(!speechSynthesis.speaking&&!speechSynthesis.pending)playFile()},1500)}}}catch(e){}
 if(!spoken)playFile()}
 function notify(title,body){if('Notification'in window&&Notification.permission==='granted'){new Notification(title,{body,icon:'icon-192.png'})}}
-function toggleNotif(el){if(el.checked){if('Notification'in window){Notification.requestPermission().then(p=>{settings.notif=p==='granted';el.checked=settings.notif;saveSettings();if(settings.notif)notify('BECKHAM PRAYER','تم تفعيل إشعارات الصلاة 🕌')})}else{alert('المتصفح ده مش بيدعم الإشعارات');el.checked=false}}else{settings.notif=false;saveSettings()}}
+function toggleNotif(el){if(el.checked){if('Notification'in window){Notification.requestPermission().then(p=>{settings.notif=p==='granted';el.checked=settings.notif;saveSettings();if(settings.notif)notify('BECKHAM PRAYER',t('notifOn'))})}else{alert(t('noNotifSupport'));el.checked=false}}else{settings.notif=false;saveSettings()}}
 function togglePrayer(k,on){settings.prayers[k]=on;saveSettings()}
 function saveSettings(){settings.adhan=document.getElementById('adhanToggle').checked;settings.pre=document.getElementById('preToggle').checked;localStorage.setItem('bp_settings',JSON.stringify(settings))}
-function testAdhan(){const a=document.getElementById('adhanAudio');a.currentTime=0;a.play().catch(()=>alert('الصوت محتاج إنترنت أول مرة'))}
-function useGPS(){if(!navigator.geolocation)return alert('تحديد الموقع مش متاح');navigator.geolocation.getCurrentPosition(p=>{loc={lat:p.coords.latitude,lng:p.coords.longitude,city:'موقعي الحالي'};localStorage.setItem('bp_loc',JSON.stringify(loc));renderPrayers();alert('تم تحديد موقعك وحساب المواقيت عليه')},()=>alert('ما قدرناش نحدد الموقع، المواقيت على الإسكندرية'))}
+function testAdhan(){const a=document.getElementById('adhanAudio');a.currentTime=0;a.play().catch(()=>alert(t('adhanNeedNet')))}
+function useGPS(){if(!navigator.geolocation)return alert(t('gpsNA'));navigator.geolocation.getCurrentPosition(p=>{loc={lat:p.coords.latitude,lng:p.coords.longitude,city:'موقعي الحالي'};localStorage.setItem('bp_loc',JSON.stringify(loc));renderPrayers();alert(t('gpsDone'))},()=>alert(t('gpsFail')))}
 function qiblaBearing(lat,lng){const kaabaLat=21.4225,kaabaLng=39.8262;const dLng=rad(kaabaLng-lng);const y=Math.sin(dLng)*Math.cos(rad(kaabaLat));const x=Math.cos(rad(lat))*Math.sin(rad(kaabaLat))-Math.sin(rad(lat))*Math.cos(rad(kaabaLat))*Math.cos(dLng);return (deg(Math.atan2(y,x))+360)%360}
 let heading=null;
-function updateQibla(){const b=qiblaBearing(loc.lat,loc.lng);const rot=heading===null?b:b-heading;document.getElementById('needle').style.transform='translate(-50%,-100%) rotate('+rot+'deg)';document.getElementById('qiblaText').textContent='اتجاه القبلة من '+loc.city+': '+Math.round(b)+'° من الشمال'+(heading===null?' — شغّل البوصلة عشان السهم يتحرك مع موبايلك':'')}
+function updateQibla(){const b=qiblaBearing(loc.lat,loc.lng);const rot=heading===null?b:b-heading;document.getElementById('needle').style.transform='translate(-50%,-100%) rotate('+rot+'deg)';document.getElementById('qiblaText').textContent=t('qiblaFrom')+' '+cityLabel()+': '+Math.round(b)+'° '+t('fromNorth')+(heading===null?' — '+t('compassHint'):'')}
 function enableCompass(){const start=()=>{window.addEventListener('deviceorientationabsolute',e=>{if(e.alpha!==null){heading=(360-e.alpha)%360;updateQibla()}});window.addEventListener('deviceorientation',e=>{if(e.webkitCompassHeading!==undefined){heading=e.webkitCompassHeading;updateQibla()}else if(e.alpha!==null&&heading===null){heading=(360-e.alpha)%360;updateQibla()}})};
 if(typeof DeviceOrientationEvent!=='undefined'&&DeviceOrientationEvent.requestPermission){DeviceOrientationEvent.requestPermission().then(r=>{if(r==='granted')start()}).catch(()=>{})}else start()}
 /* القرآن */
@@ -361,16 +438,16 @@ function renderSurahs(){const q=document.getElementById('surahSearch').value.tri
 document.getElementById('bookmarkRow').style.display=localStorage.getItem('bp_bookmark')?'flex':'none';
 for(const s of SURAHS){if(q&&!s.name.includes(q)&&String(s.n)!==q)continue;
 const d=document.createElement('div');d.className='surah-item';d.onclick=()=>openSurah(s.n);
-d.innerHTML='<span><span class="num">'+s.n+'</span>سورة '+s.name+'</span><span class="meta">'+s.rev+' • '+s.ayahs+' آية</span>';list.appendChild(d)}}
+d.innerHTML='<span><span class="num">'+s.n+'</span>'+t('surahWord')+' '+s.name+'</span><span class="meta">'+(s.rev==='مكية'?t('makki'):t('madani'))+' • '+s.ayahs+' '+t('ayahWord')+'</span>';list.appendChild(d)}}
 async function openSurah(n){if(n<1||n>114)return;currentSurah=n;
 document.getElementById('surahListCard').style.display='none';document.getElementById('reader').style.display='block';
-const s=SURAHS[n-1];document.getElementById('readerTitle').textContent='سورة '+s.name;
+const s=SURAHS[n-1];document.getElementById('readerTitle').textContent=t('surahWord')+' '+s.name;
 document.getElementById('basmala').style.display=(n===1||n===9)?'none':'block';
-const el=document.getElementById('quranText');el.style.fontSize=fontSize+'px';el.textContent='جاري التحميل...';
+const el=document.getElementById('quranText');el.style.fontSize=fontSize+'px';el.textContent=t('loading');
 localStorage.setItem('bp_bookmark',n);
 let ayahs=null;const cache=localStorage.getItem('bp_surah_'+n);
 if(cache)ayahs=JSON.parse(cache);
-else{try{const r=await fetch('https://api.alquran.cloud/v1/surah/'+n);const j=await r.json();ayahs=j.data.ayahs.map(a=>a.text);try{localStorage.setItem('bp_surah_'+n,JSON.stringify(ayahs))}catch(e){}}catch(e){el.textContent='محتاج إنترنت أول مرة لفتح السورة، وبعدين هتتخزن على جهازك.';return}}
+else{try{const r=await fetch('https://api.alquran.cloud/v1/surah/'+n);const j=await r.json();ayahs=j.data.ayahs.map(a=>a.text);try{localStorage.setItem('bp_surah_'+n,JSON.stringify(ayahs))}catch(e){}}catch(e){el.textContent=t('needNetSurah');return}}
 el.innerHTML=ayahs.map((t,i)=>{let txt=t;if(n!==1&&i===0)txt=txt.replace(/^بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ\s*/,'');return txt+' <span class="ayah-num">﴿'+(i+1)+'﴾</span>'}).join(' ');
 window.scrollTo(0,0)}
 function closeReader(){document.getElementById('reader').style.display='none';document.getElementById('surahListCard').style.display='block';renderSurahs()}
@@ -388,7 +465,7 @@ try{const r=await fetch('https://www.mp3quran.net/api/v3/reciters?language=ar');
 list=j.reciters.map(x=>({id:x.id,name:x.name,moshaf:x.moshaf.map(m=>({name:m.name,server:m.server,surah_list:m.surah_list||''}))}));
 try{localStorage.setItem('bp_reciters',JSON.stringify(list))}catch(e){}}catch(e){list=null}}
 ALL_RECITERS=sortReciters(list&&list.length?list:FALLBACK_RECITERS);
-document.getElementById('reciterCount').textContent='التلاوات من mp3quran.net وتحتاج إنترنت. عدد الشيوخ المتاحين: '+ALL_RECITERS.length+' شيخًا بمصاحفهم ورواياتهم.';
+document.getElementById('reciterCount').textContent=t('reciterInfo')+' '+ALL_RECITERS.length+' '+t('sheikhsWord');
 const savedId=parseInt(localStorage.getItem('bp_reciter_id')||'123');
 selReciter=ALL_RECITERS.find(r=>r.id===savedId)||ALL_RECITERS[0];
 selMoshaf=parseInt(localStorage.getItem('bp_moshaf')||'-1');
@@ -401,11 +478,11 @@ let shown=0,lastFav=null;
 for(const r of ALL_RECITERS){
 if(q&&!normAr(r.name).includes(q))continue;
 const isFav=FAV_IDS.includes(r.id);
-if(!q&&isFav!==lastFav){const h=document.createElement('div');h.className='fav-head';h.textContent=isFav?'⭐ المشهورون':'كل الشيوخ ('+ALL_RECITERS.length+')';box.appendChild(h);lastFav=isFav}
+if(!q&&isFav!==lastFav){const h=document.createElement('div');h.className='fav-head';h.textContent=isFav?t('favHead'):t('allSheikhs')+' ('+ALL_RECITERS.length+')';box.appendChild(h);lastFav=isFav}
 const d=document.createElement('div');d.className='reciter-item'+(selReciter&&r.id===selReciter.id?' selected':'');
-d.innerHTML='<span>'+r.name+'</span><span class="meta">'+r.moshaf.length+' مصحف</span>';
+d.innerHTML='<span>'+r.name+'</span><span class="meta">'+r.moshaf.length+' '+t('moshafWord')+'</span>';
 d.onclick=()=>selectReciter(r.id);box.appendChild(d);shown++}
-if(!shown)box.innerHTML='<div class="fav-head">مفيش شيخ بالاسم ده، جرّب اسم تاني</div>'}
+if(!shown)box.innerHTML='<div class="fav-head">'+t('noReciter')+'</div>'}
 function renderMoshafs(){const ms=document.getElementById('moshafSelect');ms.innerHTML='';
 if(!selReciter)return;
 selReciter.moshaf.forEach((m,i)=>{const o=document.createElement('option');o.value=i;o.textContent=m.name;ms.appendChild(o)});
@@ -413,18 +490,18 @@ ms.value=selMoshaf;ms.style.display=selReciter.moshaf.length>1?'block':'none'}
 function selectReciter(id){selReciter=ALL_RECITERS.find(r=>r.id===id)||ALL_RECITERS[0];selMoshaf=defaultMoshaf(selReciter);
 localStorage.setItem('bp_reciter_id',selReciter.id);localStorage.setItem('bp_moshaf',selMoshaf);
 renderReciters();renderMoshafs();
-document.getElementById('nowPlaying').textContent='الشيخ '+selReciter.name+' — اختر سورة واضغط تشغيل'}
+document.getElementById('nowPlaying').textContent=t('sheikhWord')+' '+selReciter.name+' — '+t('chooseSurahPlay')}
 function changeMoshaf(){selMoshaf=parseInt(document.getElementById('moshafSelect').value);localStorage.setItem('bp_moshaf',selMoshaf)}
 function surahAvailable(m,n){if(!m.surah_list)return true;return (','+m.surah_list+',').includes(','+n+',')}
 function initAudio(){
-const ss=document.getElementById('audioSurahSelect');SURAHS.forEach(s=>{const o=document.createElement('option');o.value=s.n;o.textContent=s.n+' - سورة '+s.name;ss.appendChild(o)});
+const ss=document.getElementById('audioSurahSelect');SURAHS.forEach(s=>{const o=document.createElement('option');o.value=s.n;o.textContent=s.n+' - '+t('surahWord')+' '+s.name;ss.appendChild(o)});
 document.getElementById('audio').addEventListener('ended',()=>{if(document.getElementById('autoNext').checked&&selReciter){const m=selReciter.moshaf[selMoshaf];let cur=parseInt(ss.value);while(cur<114&&!surahAvailable(m,cur+1))cur++;if(cur<114){ss.value=cur+1;playSelected()}}});
 loadReciters()}
 function playSurah(n){showPage('audio',document.querySelectorAll('.tabs button')[3]);document.getElementById('audioSurahSelect').value=n;playSelected()}
 function playSelected(){if(!selReciter)return;const m=selReciter.moshaf[selMoshaf];const n=parseInt(document.getElementById('audioSurahSelect').value);
-if(!surahAvailable(m,n)){document.getElementById('nowPlaying').textContent='سورة '+SURAHS[n-1].name+' مش متاحة في مصحف الشيخ '+selReciter.name+' ده، جرّب مصحف أو شيخ تاني';return}
+if(!surahAvailable(m,n)){document.getElementById('nowPlaying').textContent=t('surahWord')+' '+SURAHS[n-1].name+' '+t('notAvailable')+' '+selReciter.name+' '+t('tryOther');return}
 const a=document.getElementById('audio');a.src=m.server+String(n).padStart(3,'0')+'.mp3';
-document.getElementById('nowPlaying').textContent='سورة '+SURAHS[n-1].name+' — '+selReciter.name+' ('+m.name+')';a.play().catch(()=>{})}
+document.getElementById('nowPlaying').textContent=t('surahWord')+' '+SURAHS[n-1].name+' — '+selReciter.name+' ('+m.name+')';a.play().catch(()=>{})}
 function seekAudio(s){const a=document.getElementById('audio');a.currentTime=Math.max(0,a.currentTime+s)}
 function setSpeed(v){document.getElementById('audio').playbackRate=v}
 /* المصحف بصفحات مصحف المدينة — صور quran.com CDN */
@@ -440,20 +517,22 @@ localStorage.setItem('bp_mushaf_page',mushafPage);
 const img=document.getElementById('mushafImg');
 img.src=mushafUrl(mushafPage);
 img.alt='صفحة '+mushafPage+' من المصحف';
-document.getElementById('mushafMeta').textContent='صفحة '+mushafPage+' من 604 — سورة '+SURAHS[pageSurah(mushafPage)-1].name+' — الجزء '+pageJuz(mushafPage);
+document.getElementById('mushafMeta').textContent=t('pageWord')+' '+mushafPage+' '+t('ofWord')+' 604 — '+t('surahWord')+' '+SURAHS[pageSurah(mushafPage)-1].name+' — '+t('juzWord')+' '+pageJuz(mushafPage);
 document.getElementById('mushafPageInput').value=mushafPage;
 document.getElementById('mushafWrap').scrollTop=0;
 [mushafPage+1,mushafPage-1].forEach(n=>{if(n>=1&&n<=604){const pre=new Image();pre.src=mushafUrl(n)}})}
 function mushafNav(d){showMushafPage(mushafPage+d)}
 function mushafGoSurah(n){showMushafPage(SURAH_PAGES[parseInt(n)-1])}
 function mushafGoJuz(n){showMushafPage(JUZ_PAGES[parseInt(n)-1])}
-function mushafGoInput(){const v=parseInt(document.getElementById('mushafPageInput').value);if(v>=1&&v<=604)showMushafPage(v);else alert('رقم الصفحة من 1 لـ604')}
+function mushafGoInput(){const v=parseInt(document.getElementById('mushafPageInput').value);if(v>=1&&v<=604)showMushafPage(v);else alert(t('pageRange'))}
 function toggleMushafZoom(){document.getElementById('mushafWrap').classList.toggle('zoomed')}
+function buildMushafSelects(){
+const ss=document.getElementById('mushafSurah');const sv=ss.value;ss.innerHTML='';
+SURAHS.forEach(s=>{const o=document.createElement('option');o.value=s.n;o.textContent=t('surahWord')+' '+s.name;ss.appendChild(o)});if(sv)ss.value=sv;
+const js=document.getElementById('mushafJuz');const jv=js.value;js.innerHTML='';
+for(let i=1;i<=30;i++){const o=document.createElement('option');o.value=i;o.textContent=t('juzWord')+' '+i;js.appendChild(o)}if(jv)js.value=jv}
 function initMushaf(){
-const ss=document.getElementById('mushafSurah');
-SURAHS.forEach(s=>{const o=document.createElement('option');o.value=s.n;o.textContent='سورة '+s.name;ss.appendChild(o)});
-const js=document.getElementById('mushafJuz');
-for(let i=1;i<=30;i++){const o=document.createElement('option');o.value=i;o.textContent='الجزء '+i;js.appendChild(o)}
+buildMushafSelects();
 const wrap=document.getElementById('mushafWrap');let tx=null,ty=null,moved=false;
 wrap.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY;moved=false},{passive:true});
 wrap.addEventListener('touchmove',e=>{if(tx===null)return;const dx=e.touches[0].clientX-tx,dy=e.touches[0].clientY-ty;if(Math.abs(dx)>12&&Math.abs(dx)>Math.abs(dy))moved=true},{passive:true});
@@ -506,11 +585,11 @@ wake:{title:'أذكار الاستيقاظ',items:[
 ['لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير، سبحان الله، والحمد لله، ولا إله إلا الله، والله أكبر، ولا حول ولا قوة إلا بالله العلي العظيم، اللهم اغفر لي.',1],
 ['الحمد لله الذي عافاني في جسدي، ورد عليّ روحي، وأذن لي بذكره.',1]]}};
 let azkarCounts={};
-function renderAzkar(key){window._azkarKey=key;const data=AZKAR[key];document.getElementById('azkarTitle').textContent=data.title;
+function renderAzkar(key){window._azkarKey=key;const data=AZKAR[key];document.getElementById('azkarTitle').textContent=t('azkar_'+key);
 const list=document.getElementById('azkarList');list.innerHTML='';
 data.items.forEach((it,i)=>{const id=key+'_'+i;const done=azkarCounts[id]||0;
 const d=document.createElement('div');d.className='zikr';
-d.innerHTML='<p>'+it[0]+'</p><div class="counter"><button class="'+(done>=it[1]?'gold':'')+'" onclick="tapZikr(\''+id+'\','+it[1]+')">عدّ</button><span class="c '+(done>=it[1]?'done':'')+'" id="c_'+id+'">'+done+' / '+it[1]+(done>=it[1]?' ✓':'')+'</span><button class="ghost" style="flex:0 0 70px" onclick="resetZikr(\''+id+'\','+it[1]+')">تصفير</button></div>';
+d.innerHTML='<p>'+it[0]+'</p><div class="counter"><button class="'+(done>=it[1]?'gold':'')+'" onclick="tapZikr(\''+id+'\','+it[1]+')">'+t('countBtn')+'</button><span class="c '+(done>=it[1]?'done':'')+'" id="c_'+id+'">'+done+' / '+it[1]+(done>=it[1]?' ✓':'')+'</span><button class="ghost" style="flex:0 0 70px" onclick="resetZikr(\''+id+'\','+it[1]+')">'+t('resetBtn')+'</button></div>';
 list.appendChild(d)})}
 function tapZikr(id,target){azkarCounts[id]=Math.min(target,(azkarCounts[id]||0)+1);const el=document.getElementById('c_'+id);el.textContent=azkarCounts[id]+' / '+target+(azkarCounts[id]>=target?' ✓':'');if(azkarCounts[id]>=target)el.classList.add('done');if(navigator.vibrate)navigator.vibrate(20)}
 function resetZikr(id,target){azkarCounts[id]=0;const el=document.getElementById('c_'+id);el.textContent='0 / '+target;el.classList.remove('done')}
@@ -520,7 +599,7 @@ function tasbeehTap(){tasbeeh++;document.getElementById('tasbeehCount').textCont
 function tasbeehReset(){tasbeeh=0;document.getElementById('tasbeehCount').textContent=0}
 function showPage(name,btn){document.querySelectorAll('section.page').forEach(s=>s.classList.remove('active'));document.getElementById('page-'+name).classList.add('active');document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');window.scrollTo(0,0)}
 /* تهيئة */
-try{document.getElementById('hijri').textContent=new Intl.DateTimeFormat('ar-SA-u-ca-islamic',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date())}catch(e){}
+applyTheme(curTheme);applyLang();
 document.getElementById('duaText').textContent=DUAS[new Date().getDate()%DUAS.length];
 document.getElementById('adhanToggle').checked=settings.adhan!==false;
 document.getElementById('preToggle').checked=!!settings.pre;
@@ -529,7 +608,7 @@ document.getElementById('salawatToggle').checked=!!salawat.on;
 document.getElementById('salawatInterval').value=String(salawat.mins||15);
 if(salawat.on&&(!salawat.next||salawat.next<Date.now()))salawat.next=Date.now()+(salawat.mins||15)*60000;
 renderSalawatNext();
-renderPrayers();renderSurahs();initAudio();initMushaf();renderAzkar('morning');
+renderPrayers();renderSurahs();initAudio();initMushaf();renderAzkar('morning');appReady=true;applyLang();
 setInterval(tick,1000);tick();
 setInterval(renderPrayers,600000);
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
