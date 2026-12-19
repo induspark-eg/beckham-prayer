@@ -55,6 +55,13 @@ input[type=search],select{width:100%;padding:12px;border-radius:10px;border:1px 
 #reader{display:none}
 #quranText{line-height:2.3;text-align:justify;font-family:'Traditional Arabic','Amiri',serif}
 #quranText .ayah-num{color:var(--gold);font-size:.75em}
+#transBar{display:none;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+#transBar select{flex:1;margin-bottom:0;width:auto}
+.ayah-block{border-bottom:1px solid var(--border);padding:12px 2px}
+.ayah-block:last-child{border-bottom:none}
+.ayah-ar{line-height:2.2;text-align:justify}
+.ayah-tr{font-size:15px;line-height:1.8;color:var(--muted);margin-top:8px;font-family:inherit}
+.ayah-tr .tr-num{color:var(--gold);font-weight:700}
 .basmala{text-align:center;font-size:1.2em;color:var(--gold2);margin-bottom:10px;font-family:'Traditional Arabic','Amiri',serif}
 .zikr{background:var(--input-bg);border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:10px}
 .zikr p{line-height:1.9;font-size:16px}
@@ -317,7 +324,18 @@ header .sub{color:#e9f5ef}
 <button class="ghost" onclick="changeFont(2)">A+</button>
 <button class="ghost" onclick="changeFont(-2)">A-</button>
 <button class="gold" onclick="playSurah(currentSurah)" data-i18n="listen">🎧 استمع</button>
+<button class="ghost" id="transBtn" onclick="toggleTranslation()" data-i18n="translationBtn">🌐 ترجمة المعاني</button>
 </div>
+<div id="transBar">
+<select id="transSelect" onchange="setTransLang(this.value)" aria-label="Translation language">
+<option value="en">English — Saheeh International</option>
+<option value="fr">Français — Hamidullah</option>
+<option value="tr">Türkçe — Diyanet</option>
+<option value="ur">اردو — جالندھری</option>
+<option value="id">Bahasa Indonesia</option>
+</select>
+</div>
+<p class="small" id="transNote" style="display:none;margin-bottom:10px" data-i18n="transNote">ترجمة معاني الآيات من api.alquran.cloud، وتتخزن على جهازك بعد أول فتح.</p>
 <h2 id="readerTitle" style="text-align:center"></h2>
 <div class="basmala" id="basmala">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
 <div id="quranText">جاري التحميل...</div>
@@ -469,6 +487,14 @@ tr:{liveBadge:'🔴 CANLI',listeningNow:'Şu an dinliyorsunuz',liveName:'Kur’a
 ur:{liveBadge:'🔴 براہ راست',listeningNow:'آپ اب سن رہے ہیں',liveName:'قرآن کریم ریڈیو — قاہرہ',liveDesc:'چوبیس گھنٹے براہ راست: تلاوتیں اور دینی پروگرام۔',scheduleBtn:'☰ براہ راست شیڈول',rawai:'منتخب',viewAll:'سب دیکھیں ‹',rawai1:'قرآن کے ساتھ شام',rawai2:'نورِ نبوت',rawai3:'اذکار و دعائیں',rawai4:'ہماری ریکارڈنگز',rawai5:'الیکٹرانک مصحف',voicesHeaven:'آسمان کی آوازیں',nearAllah:'اللہ کے قریب ہوں',nearPrayer:'نماز کے اوقات',nearQuran:'قرآن کریم',nearQibla:'قبلہ کی سمت',nearTasbeeh:'ڈیجیٹل تسبیح',nearAzkar:'اذکار و دعائیں',nearNames:'اسماء الحسنیٰ',ayahDay:'آج کی آیت',tabFav:'پسندیدہ',tabLive:'براہ راست',tabAccount:'اکاؤنٹ',tabSearch:'تلاش',favTitle:'❤️ پسندیدہ',favEmpty:'ابھی کوئی پسندیدہ سورت نہیں۔',namesTitle:'✨ اسماء الحسنیٰ',mushafElectronic:'الیکٹرانک مصحف',segSurah:'سورت',segJuz:'پارہ',openMushafPages:'📕 مصحف کے صفحات',scheduleTitle:'براہ راست شیڈول',close:'بند کریں',livePlaying:'براہ راست نشریات چل رہی ہے',liveStopped:'نشریات بند ہے — چلائیں',liveLoading:'براہ راست سے جڑ رہے ہیں...',liveFail:'براہ راست ابھی دستیاب نہیں',juzWord2:'پارہ',ayahsCount:'آیات',theme_green:'ریڈیو سبز / کریمی'},
 id:{liveBadge:'🔴 LANGSUNG',listeningNow:'Anda sedang mendengarkan',liveName:'Radio Al-Quran — Kairo',liveDesc:'Siaran langsung 24 jam: tilawah dan program religi.',scheduleBtn:'☰ Jadwal siaran',rawai:'Pilihan',viewAll:'Lihat semua ›',rawai1:'Malam bersama Al-Quran',rawai2:'Cahaya Kenabian',rawai3:'Dzikir & Doa',rawai4:'Rekaman Kami',rawai5:'Mushaf Elektronik',voicesHeaven:'Suara dari Langit',nearAllah:'Lebih Dekat kepada Allah',nearPrayer:'Jadwal Shalat',nearQuran:'Al-Quran',nearQibla:'Arah Kiblat',nearTasbeeh:'Tasbih Digital',nearAzkar:'Dzikir & Doa',nearNames:'Asmaul Husna',ayahDay:'Ayat Hari Ini',tabFav:'Favorit',tabLive:'Langsung',tabAccount:'Akun',tabSearch:'Cari',favTitle:'❤️ Favorit',favEmpty:'Belum ada surah favorit.',namesTitle:'✨ Asmaul Husna',mushafElectronic:'Mushaf Elektronik',segSurah:'Surah',segJuz:'Juz',openMushafPages:'📕 Halaman Mushaf',scheduleTitle:'Jadwal siaran',close:'Tutup',livePlaying:'Siaran langsung diputar',liveStopped:'Siaran berhenti — tekan putar',liveLoading:'Menghubungkan siaran...',liveFail:'Siaran tidak tersedia saat ini',juzWord2:'Juz',ayahsCount:'Ayat',theme_green:'Hijau Radio / Krem'}};
 Object.keys(NEW_I18N).forEach(l=>{if(I18N[l])Object.assign(I18N[l],NEW_I18N[l])});
+const TRANS_I18N={
+ar:{translationBtn:'🌐 ترجمة المعاني',transNote:'ترجمة معاني الآيات آية آية تحت النص العربي، من api.alquran.cloud، وتتخزن على جهازك بعد أول فتح.',transLoading:'جاري تحميل الترجمة...',transFail:'الترجمة محتاجة إنترنت أول مرة، جرّب تاني.'},
+en:{translationBtn:'🌐 Translation',transNote:'Translation of the meanings, ayah by ayah under the Arabic text, from api.alquran.cloud. Cached on your device after first load.',transLoading:'Loading translation...',transFail:'Translation needs internet the first time, please retry.'},
+fr:{translationBtn:'🌐 Traduction',transNote:'Traduction des sens, verset par verset sous le texte arabe, via api.alquran.cloud. Mise en cache après le premier chargement.',transLoading:'Chargement de la traduction...',transFail:'La traduction nécessite internet la première fois, réessayez.'},
+tr:{translationBtn:'🌐 Meal',transNote:'Ayet ayet meal, Arapça metnin altında, api.alquran.cloud kaynağından. İlk açılıştan sonra cihazda saklanır.',transLoading:'Meal yükleniyor...',transFail:'Meal ilk sefer internet ister, tekrar deneyin.'},
+ur:{translationBtn:'🌐 ترجمہ',transNote:'آیات کا ترجمہ عربی متن کے نیچے آیت بہ آیت، api.alquran.cloud سے۔ پہلی بار کے بعد آلے پر محفوظ رہتا ہے۔',transLoading:'ترجمہ لوڈ ہو رہا ہے...',transFail:'ترجمے کے لیے پہلی بار انٹرنیٹ درکار ہے، دوبارہ کوشش کریں۔'},
+id:{translationBtn:'🌐 Terjemahan',transNote:'Terjemahan makna ayat demi ayat di bawah teks Arab, dari api.alquran.cloud. Tersimpan di perangkat setelah pertama dibuka.',transLoading:'Memuat terjemahan...',transFail:'Terjemahan perlu internet pertama kali, coba lagi.'}};
+Object.keys(TRANS_I18N).forEach(l=>{if(I18N[l])Object.assign(I18N[l],TRANS_I18N[l])});
 function t(k){return (I18N[curLang]&&I18N[curLang][k])||I18N.ar[k]||k}
 function cityLabel(){return loc.city==='الإسكندرية'?t('alexandria'):loc.city==='موقعي الحالي'?t('myLocation'):loc.city}
 function applyTheme(id){curTheme=id;document.documentElement.dataset.theme=id;localStorage.setItem('bp_theme',id);
@@ -490,7 +516,7 @@ document.querySelectorAll('[data-i18n]').forEach(el=>{el.textContent=t(el.datase
 document.querySelectorAll('[data-i18n-ph]').forEach(el=>{el.placeholder=t(el.dataset.i18nPh)});
 renderThemes();renderLangs();
 try{document.getElementById('gregDate').textContent=new Intl.DateTimeFormat(LOCALES[curLang],{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date())}catch(e){}
-try{document.getElementById('hijri').textContent=new Intl.DateTimeFormat(LOCALES[curLang]+'-u-ca-islamic',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date())}catch(e){}
+try{let hd=new Intl.DateTimeFormat(LOCALES[curLang]+'-u-ca-islamic-umalqura',{weekday:'long',day:'numeric',month:'long',year:'numeric',era:'short'}).format(new Date());hd=hd.replace(/\b(BC|BCE)\b/g,'AH');document.getElementById('hijri').textContent=hd}catch(e){}
 if(appReady){renderPrayers();renderSurahs();if(ALL_RECITERS.length){renderReciters();
 document.getElementById('reciterCount').textContent=t('reciterInfo')+' '+ALL_RECITERS.length+' '+t('sheikhsWord')}
 buildMushafSelects();showMushafPage(mushafPage);renderAzkar(window._azkarKey||'morning');renderSalawatNext();
@@ -631,8 +657,29 @@ localStorage.setItem('bp_bookmark',n);
 let ayahs=null;const cache=localStorage.getItem('bp_surah_'+n);
 if(cache)ayahs=JSON.parse(cache);
 else{try{const r=await fetch('https://api.alquran.cloud/v1/surah/'+n);const j=await r.json();ayahs=j.data.ayahs.map(a=>a.text);try{localStorage.setItem('bp_surah_'+n,JSON.stringify(ayahs))}catch(e){}}catch(e){el.textContent=t('needNetSurah');return}}
-el.innerHTML=ayahs.map((t,i)=>{let txt=t;if(n!==1&&i===0)txt=txt.replace(/^بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ\s*/,'');return txt+' <span class="ayah-num">﴿'+(i+1)+'﴾</span>'}).join(' ');
-window.scrollTo(0,0)}
+window._ayahs=ayahs;renderReader();window.scrollTo(0,0)}
+const TRANS_EDITIONS={en:{ed:'en.sahih',dir:'ltr'},fr:{ed:'fr.hamidullah',dir:'ltr'},tr:{ed:'tr.diyanet',dir:'ltr'},ur:{ed:'ur.jalandhry',dir:'rtl'},id:{ed:'id.indonesian',dir:'ltr'}};
+let transOn=localStorage.getItem('bp_trans_on')==='1';
+let transLang=localStorage.getItem('bp_trans_lang')||'en';
+if(!TRANS_EDITIONS[transLang])transLang='en';
+function escHtml(x){return x.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function ayahAr(n,txt,i){if(n!==1&&i===0)txt=txt.replace(/^بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ\s*/,'');return txt}
+function syncTransUI(){const bar=document.getElementById('transBar'),note=document.getElementById('transNote'),sel=document.getElementById('transSelect'),btn=document.getElementById('transBtn');
+if(bar)bar.style.display=transOn?'flex':'none';if(note)note.style.display=transOn?'block':'none';
+if(sel)sel.value=transLang;if(btn)btn.classList.toggle('gold',transOn)}
+async function fetchTranslation(n){const ed=TRANS_EDITIONS[transLang].ed;const key='bp_trans_'+ed+'_'+n;
+const c=localStorage.getItem(key);if(c)return JSON.parse(c);
+const r=await fetch('https://api.alquran.cloud/v1/surah/'+n+'/'+ed);const j=await r.json();
+const tr=j.data.ayahs.map(a=>a.text);try{localStorage.setItem(key,JSON.stringify(tr))}catch(e){}return tr}
+async function renderReader(){const el=document.getElementById('quranText');const ayahs=window._ayahs;const n=currentSurah;
+syncTransUI();if(!ayahs)return;
+if(!transOn){el.innerHTML=ayahs.map((tx,i)=>ayahAr(n,tx,i)+' <span class="ayah-num">﴿'+(i+1)+'﴾</span>').join(' ');return}
+el.innerHTML=ayahs.map((tx,i)=>'<div class="ayah-block"><div class="ayah-ar" dir="rtl">'+ayahAr(n,tx,i)+' <span class="ayah-num">﴿'+(i+1)+'﴾</span></div><div class="ayah-tr" id="tr-'+i+'">'+t('transLoading')+'</div></div>').join('');
+try{const tr=await fetchTranslation(n);const dir=TRANS_EDITIONS[transLang].dir;
+tr.forEach((tx,i)=>{const d=document.getElementById('tr-'+i);if(d){d.dir=dir;d.style.textAlign=dir==='rtl'?'right':'left';d.innerHTML='<span class="tr-num">'+(i+1)+'.</span> '+escHtml(tx)}})}
+catch(e){ayahs.forEach((tx,i)=>{const d=document.getElementById('tr-'+i);if(d)d.textContent=t('transFail')})}}
+function toggleTranslation(){transOn=!transOn;localStorage.setItem('bp_trans_on',transOn?'1':'0');renderReader()}
+function setTransLang(v){transLang=v;localStorage.setItem('bp_trans_lang',v);renderReader()}
 function closeReader(){document.getElementById('reader').style.display='none';document.getElementById('surahListCard').style.display='block';renderSurahs()}
 function openBookmark(){openSurah(parseInt(localStorage.getItem('bp_bookmark')||'1'))}
 function changeFont(d){fontSize=Math.min(40,Math.max(16,fontSize+d));localStorage.setItem('bp_font',fontSize);document.getElementById('quranText').style.fontSize=fontSize+'px'}
