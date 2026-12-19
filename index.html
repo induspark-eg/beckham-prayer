@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>BECKHAM PRAYER | الصلاة والقرآن والأذكار</title>
-<meta name="theme-color" content="#0b3d2e">
+<meta name="theme-color" content="#0a7a5c">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <style>
-:root{--bg:#071f18;--bg2:#0a2a1f;--card:#0d2f24;--card2:#11402f;--border:#1c4a38;--gold:#d4af37;--gold2:#f0d47a;--text:#f5f1e3;--muted:#b9c9bf;--accent:#1d7a55;--input-bg:#08241a;--tabs-bg:#06231a;--on-gold:#241a00;--soft:rgba(212,175,55,.14);--soft2:rgba(212,175,55,.08);--done:#7ee2a8}
+:root{--bg:#f7f3e8;--bg2:#f1ead8;--card:#ffffff;--card2:#fdfaf2;--border:#e7dfca;--gold:#c9a227;--gold2:#0a7a5c;--text:#22312a;--muted:#71857a;--accent:#0a7a5c;--input-bg:#ffffff;--tabs-bg:#ffffff;--on-gold:#ffffff;--soft:rgba(10,122,92,.10);--soft2:rgba(10,122,92,.06);--done:#0a7a5c;--header:#0a7a5c;--header2:#086349}
 html[data-theme="black-gold"]{--bg:#0a0a0a;--bg2:#161616;--card:#181818;--card2:#212121;--border:#3d3520;--gold:#d4af37;--gold2:#f0d47a;--text:#f5f1e3;--muted:#b8b0a0;--accent:#8a6d1f;--input-bg:#101010;--tabs-bg:#050505;--on-gold:#241a00;--soft:rgba(212,175,55,.16);--soft2:rgba(212,175,55,.09);--done:#7ee2a8}
 html[data-theme="navy-silver"]{--bg:#0a1628;--bg2:#0e1e38;--card:#12263f;--card2:#183354;--border:#2a4a73;--gold:#c0c8d4;--gold2:#eef2f8;--text:#eef2f8;--muted:#a8b8cc;--accent:#2f6fb2;--input-bg:#0d1d33;--tabs-bg:#071222;--on-gold:#0a1628;--soft:rgba(192,200,212,.16);--soft2:rgba(192,200,212,.09);--done:#7ee2a8}
 html[data-theme="brown-beige"]{--bg:#241a12;--bg2:#2e2117;--card:#38291b;--card2:#453322;--border:#5d4630;--gold:#d9b380;--gold2:#f0d9b5;--text:#f7efe3;--muted:#cbb59a;--accent:#9a6b3f;--input-bg:#2b1f14;--tabs-bg:#1a120b;--on-gold:#2b1c08;--soft:rgba(217,179,128,.16);--soft2:rgba(217,179,128,.09);--done:#a8e2b0}
@@ -93,19 +93,166 @@ section.page.active{display:block}
 #mushafWrap.zoomed #mushafImg{width:190%;max-width:none}
 #mushafMeta{text-align:center;color:var(--gold2);font-size:16px;margin:10px 0}
 input[type=number]{width:100%;padding:12px;border-radius:10px;border:1px solid var(--border);background:var(--input-bg);color:var(--text);font-size:16px;font-family:inherit;margin-bottom:10px}
+
+/* ===== تصميم إذاعة القرآن — أخضر/كريمي/دهبي ===== */
+html{--header:#0a7a5c;--header2:#086349}
+html[data-theme="black-gold"]{--header:#111;--header2:#000}
+html[data-theme="navy-silver"]{--header:#12263f;--header2:#0a1628}
+html[data-theme="brown-beige"]{--header:#453322;--header2:#2e2117}
+html[data-theme="white-green"]{--header:#1d7a55;--header2:#145c3f}
+html[data-theme="pink"]{--header:#c2577f;--header2:#a83e66}
+html[data-theme="purple-gold"]{--header:#32225e;--header2:#221544}
+body{background-color:var(--bg);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%230a7a5c' stroke-opacity='0.07'%3E%3Cpath d='M36 6l7 16 16-7-7 16 16 7-16 7 7 16-16-7-7 16-7-16-16 7 7-16-16-7 16-7-7-16 16 7z'/%3E%3Ccircle cx='36' cy='36' r='5'/%3E%3C/g%3E%3C/svg%3E");padding-bottom:150px}
+header{background:linear-gradient(180deg,var(--header),var(--header2));color:#fff;padding:14px 14px 18px;border-radius:0 0 26px 26px;box-shadow:0 6px 20px rgba(0,0,0,.18);position:relative}
+header h1{color:#f0d47a;font-family:'Traditional Arabic','Amiri',serif;font-size:30px;letter-spacing:.5px}
+header .sub{color:#e9f5ef}
+#hijri{color:#ffe9a8}
+#gregDate{color:#dff2e9;font-size:13px;margin-top:2px}
+.hdr-row{display:flex;justify-content:space-between;align-items:center;max-width:640px;margin:0 auto}
+.hdr-btn{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);color:#fff;width:42px;height:42px;border-radius:50%;font-size:19px;padding:0;display:inline-flex;align-items:center;justify-content:center}
+.hdr-icons{display:flex;gap:8px}
+.card{border-radius:20px;box-shadow:0 3px 14px rgba(60,50,20,.10)}
+.live-hero{background:linear-gradient(180deg,var(--header),var(--header2));color:#fff;text-align:center;border:none;border-radius:24px;padding:22px 16px 20px}
+.live-hero .now-label{color:#dff2e9;font-size:15px}
+.live-hero .now-name{font-size:27px;font-weight:800;margin:4px 0 2px;font-family:'Traditional Arabic','Amiri',serif}
+.live-hero .now-desc{color:#e9f5ef;font-size:14px;line-height:1.8;max-width:420px;margin:0 auto}
+.live-controls{display:flex;align-items:center;justify-content:center;gap:26px;margin:16px 0 6px}
+.live-play{width:104px;height:104px;border-radius:50%;background:transparent;border:3px solid #fff;color:#fff;font-size:40px;display:inline-flex;align-items:center;justify-content:center;padding:0}
+.live-play.playing{background:rgba(255,255,255,.16)}
+.live-side{width:56px;height:56px;border-radius:50%;background:#fff;color:var(--header);border:2px solid #bfe3d4;font-size:23px;display:inline-flex;align-items:center;justify-content:center;padding:0}
+.live-badge{display:inline-block;background:#e63946;color:#fff;border-radius:20px;padding:2px 14px;font-size:13px;font-weight:700}
+.sched-btn{background:rgba(0,0,0,.28);color:#fff;border-radius:24px;padding:11px 26px;font-size:16px;margin-top:14px}
+.sec-head{display:flex;justify-content:space-between;align-items:center;margin:20px 4px 12px}
+.sec-head h2{font-size:21px;color:var(--text)}
+.sec-head button{background:none;color:var(--accent);font-size:14px;padding:4px}
+.hscroll{display:flex;gap:14px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:none}
+.hscroll::-webkit-scrollbar{display:none}
+.rawai-card{flex:0 0 148px;background:var(--card);border:1px solid var(--border);border-radius:20px;padding:16px 10px;text-align:center;cursor:pointer;box-shadow:0 3px 12px rgba(60,50,20,.08);color:var(--text)}
+.rawai-circle{width:104px;height:104px;border-radius:50%;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-size:44px;color:#fff;background:radial-gradient(circle at 35% 30%,#12a37a,#075c43);border:4px solid #e9d9a0}
+.rawai-card .t{font-size:16px;font-weight:700;line-height:1.5}
+.voice-card{flex:0 0 104px;text-align:center;cursor:pointer;background:none;border:none;color:var(--text);padding:0}
+.voice-circle{width:92px;height:92px;border-radius:50%;margin:0 auto 8px;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:800;color:#fff;background:radial-gradient(circle at 35% 30%,#3a4a42,#101613);border:5px solid var(--header);font-family:'Traditional Arabic','Amiri',serif}
+.voice-card .t{font-size:13px;font-weight:700;line-height:1.5}
+.near-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.near-item{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:18px 6px;text-align:center;cursor:pointer;color:var(--text);box-shadow:0 3px 12px rgba(60,50,20,.08)}
+.near-item .ico{display:block;font-size:34px;color:var(--gold);margin-bottom:8px}
+.near-item .t{font-size:14px;font-weight:700;line-height:1.5}
+.ayah-card{text-align:center;background:linear-gradient(135deg,var(--card),var(--card2))}
+.ayah-card .ayah{font-family:'Traditional Arabic','Amiri',serif;font-size:23px;line-height:2.1;color:var(--text)}
+.ayah-card .ref{color:var(--accent);font-weight:700;margin-top:6px}
+#playerBar{position:fixed;bottom:76px;right:10px;left:10px;max-width:620px;margin:0 auto;background:linear-gradient(90deg,var(--header),var(--header2));color:#fff;border-radius:16px;padding:10px 14px;display:none;align-items:center;gap:12px;z-index:60;box-shadow:0 8px 24px rgba(0,0,0,.30)}
+#playerBar.show{display:flex}
+#playerBar .pb-title{flex:1;font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#playerBar button{background:transparent;border:2px solid #fff;color:#fff;width:44px;height:44px;border-radius:50%;font-size:17px;padding:0;flex:none}
+#playerBar .pb-close{border:none;font-size:20px;width:34px}
+.tabs{background:var(--tabs-bg);border-top:1px solid var(--border);box-shadow:0 -4px 18px rgba(0,0,0,.10);align-items:flex-end;padding-bottom:env(safe-area-inset-bottom)}
+.tabs button{color:var(--muted);font-size:12px;padding:8px 1px 10px}
+.tabs button.active{color:var(--accent)}
+.tabs .live-nav{flex:0 0 76px}
+.tabs .live-nav .live-dot{width:62px;height:62px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#8fd41f,#5da80e);color:#fff;font-size:27px;display:flex;align-items:center;justify-content:center;margin:-26px auto 2px;border:4px solid var(--tabs-bg);box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.tabs .live-nav.active{color:#5da80e}
+.seg{display:flex;background:#e9e2cf;border-radius:30px;padding:4px;margin-bottom:14px}
+.seg button{flex:1;background:transparent;color:#5c665f;border-radius:26px;padding:10px;font-size:17px;font-weight:700}
+.seg button.active{background:var(--header);color:#fff}
+.surah-card{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:14px 16px;margin-bottom:12px;cursor:pointer;box-shadow:0 3px 12px rgba(60,50,20,.08)}
+.surah-card .orn{width:52px;height:52px;flex:none;display:flex;align-items:center;justify-content:center;color:var(--accent);font-weight:800;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 2l9 20 20-9-9 20 20 9-20 9 9 20-20-9-9 20-9-20-20 9 9-20L2 42l20-9-9-20 20 9z' fill='none' stroke='%23c9a227' stroke-width='3'/%3E%3C/svg%3E") center/contain no-repeat}
+.surah-card .info{flex:1}
+.surah-card .name{font-size:19px;font-weight:800;color:var(--accent)}
+.surah-card .meta{color:var(--muted);font-size:13px;margin-top:2px}
+.surah-card .play{width:46px;height:46px;border-radius:50%;background:transparent;color:var(--gold);font-size:26px;padding:0;flex:none}
+.surah-card .fav{background:transparent;color:#c8c2ae;font-size:22px;padding:4px;flex:none}
+.surah-card .fav.on{color:#e63946}
+.juz-card{display:flex;justify-content:space-between;align-items:center;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;margin-bottom:12px;cursor:pointer;font-size:18px;font-weight:700;box-shadow:0 3px 12px rgba(60,50,20,.08)}
+#schedModal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;z-index:80;padding:18px}
+#schedModal.show{display:flex}
+#schedModal .box{background:var(--card);color:var(--text);border-radius:20px;padding:20px;max-width:440px;width:100%}
+#schedModal h2{color:var(--accent);margin-bottom:12px}
+.names-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
+.name-item{background:var(--card);border:1px solid var(--gold);border-radius:14px;padding:14px 4px;text-align:center;font-family:'Traditional Arabic','Amiri',serif;font-size:19px;color:var(--accent)}
+.search-pill{border-radius:30px!important;padding:14px 20px!important;box-shadow:0 3px 12px rgba(60,50,20,.08)}
 </style>
 <script>try{var _t=localStorage.getItem('bp_theme');if(_t)document.documentElement.dataset.theme=_t;var _l=localStorage.getItem('bp_lang');if(_l){document.documentElement.lang=_l;document.documentElement.dir=(_l==='ar'||_l==='ur')?'rtl':'ltr'}}catch(e){}</script>
 </head>
 <body>
 <header>
+<div class="hdr-row">
+<div class="hdr-icons">
+<button class="hdr-btn" onclick="showPage('settings')" aria-label="القائمة">☰</button>
+<button class="hdr-btn" onclick="showPage('prayer')" aria-label="التنبيهات">🔔</button>
+</div>
+<div>
 <h1>🕌 BECKHAM PRAYER</h1>
 <div class="sub" data-i18n="subtitle">الصلاة • القرآن • التلاوة • الأذكار</div>
+</div>
+<button class="hdr-btn" onclick="showPage('prayer')" aria-label="مواقيت الصلاة">⏰</button>
+</div>
+<div id="gregDate"></div>
 <div id="hijri"></div>
 </header>
 <main>
 
 <!-- الصلاة -->
-<section class="page active" id="page-prayer">
+
+<!-- الرئيسية / مباشر -->
+<section class="page active" id="page-home">
+<div class="card live-hero">
+<span class="live-badge" data-i18n="liveBadge">🔴 مباشر</span>
+<div class="live-controls">
+<button class="live-side" onclick="shareLive()" aria-label="مشاركة">↗</button>
+<button class="live-play" id="livePlayBtn" onclick="toggleLive()" aria-label="تشغيل البث المباشر">▶</button>
+<button class="live-side" onclick="showPage('prayer')" aria-label="تنبيهات">🔔</button>
+</div>
+<div class="now-label" data-i18n="listeningNow">تستمعون الآن إلى</div>
+<div class="now-name" data-i18n="liveName">إذاعة القرآن الكريم من القاهرة</div>
+<div class="now-desc" data-i18n="liveDesc">بث مباشر على مدار الساعة: تلاوات وبرامج دينية من إذاعة القرآن الكريم بالقاهرة.</div>
+<button class="sched-btn" onclick="openSchedule()" data-i18n="scheduleBtn">☰ جدول البث المباشر</button>
+<p class="small" id="liveStatus" style="color:#dff2e9;margin-top:10px"></p>
+</div>
+
+<div class="sec-head"><h2 data-i18n="rawai">روائع</h2><button onclick="showPage('audio')" data-i18n="viewAll">عرض الكل ‹</button></div>
+<div class="hscroll">
+<button class="rawai-card" onclick="showPage('audio')"><span class="rawai-circle">📖</span><span class="t" data-i18n="rawai1">سهرة مع القرآن</span></button>
+<button class="rawai-card" onclick="showPage('azkar')"><span class="rawai-circle">🕌</span><span class="t" data-i18n="rawai2">قبس من نور النبوة</span></button>
+<button class="rawai-card" onclick="showPage('azkar')"><span class="rawai-circle">🤲</span><span class="t" data-i18n="rawai3">أذكار وأدعية</span></button>
+<button class="rawai-card" onclick="showPage('audio')"><span class="rawai-circle">🎙️</span><span class="t" data-i18n="rawai4">من تسجيلاتنا الخارجية</span></button>
+<button class="rawai-card" onclick="showPage('mushaf')"><span class="rawai-circle">📕</span><span class="t" data-i18n="rawai5">المصحف الإلكتروني</span></button>
+</div>
+
+<div class="sec-head"><h2 data-i18n="voicesHeaven">أصوات من السماء</h2><button onclick="showPage('audio')" data-i18n="viewAll">عرض الكل ‹</button></div>
+<div class="hscroll" id="voicesRow"></div>
+
+<div class="sec-head"><h2 data-i18n="nearAllah">تقرب إلى الله أكثر</h2></div>
+<div class="near-grid">
+<button class="near-item" onclick="showPage('prayer')"><span class="ico">🕌</span><span class="t" data-i18n="nearPrayer">مواقيت الصلاة</span></button>
+<button class="near-item" onclick="showPage('quran')"><span class="ico">📖</span><span class="t" data-i18n="nearQuran">القرآن الكريم</span></button>
+<button class="near-item" onclick="showPage('prayer')"><span class="ico">🧭</span><span class="t" data-i18n="nearQibla">اتجاه القبلة</span></button>
+<button class="near-item" onclick="showPage('azkar')"><span class="ico">📿</span><span class="t" data-i18n="nearTasbeeh">السبحة الإلكترونية</span></button>
+<button class="near-item" onclick="showPage('azkar')"><span class="ico">🤲</span><span class="t" data-i18n="nearAzkar">أذكار وأدعية</span></button>
+<button class="near-item" onclick="showPage('names')"><span class="ico">✨</span><span class="t" data-i18n="nearNames">أسماء الله الحسنى</span></button>
+</div>
+
+<div class="sec-head"><h2 data-i18n="ayahDay">آية اليوم</h2></div>
+<div class="card ayah-card"><p class="ayah" id="ayahText"></p><p class="ref" id="ayahRef"></p></div>
+</section>
+
+<!-- المفضلة -->
+<section class="page" id="page-fav">
+<div class="card">
+<h2 data-i18n="favTitle">❤️ المفضلة</h2>
+<div id="favList"></div>
+<p class="small" id="favEmpty" data-i18n="favEmpty">لسه ما ضفتش سور للمفضلة. دوس على القلب جنب أي سورة في صفحة القرآن.</p>
+</div>
+</section>
+
+<!-- أسماء الله الحسنى -->
+<section class="page" id="page-names">
+<div class="card">
+<h2 data-i18n="namesTitle">✨ أسماء الله الحسنى</h2>
+<div class="names-grid" id="namesGrid"></div>
+</div>
+</section>
+
+<section class="page" id="page-prayer">
 <div class="card next">
 <div class="label" data-i18n="nextPrayer">الصلاة القادمة</div>
 <div class="pname" id="nextName">—</div>
@@ -157,10 +304,12 @@ input[type=number]{width:100%;padding:12px;border-radius:10px;border:1px solid v
 <!-- القرآن -->
 <section class="page" id="page-quran">
 <div class="card" id="surahListCard">
-<h2 data-i18n="quranTitle">📖 القرآن الكريم</h2>
-<input type="search" id="surahSearch" data-i18n-ph="searchSurah" placeholder="ابحث عن سورة..." oninput="renderSurahs()">
+<h2 data-i18n="mushafElectronic" style="text-align:center;font-size:24px">المصحف الإلكتروني</h2>
+<div class="seg"><button id="segSurah" class="active" onclick="quranTab('surah')" data-i18n="segSurah">سورة</button><button id="segJuz" onclick="quranTab('juz')" data-i18n="segJuz">جزء</button></div>
+<input type="search" class="search-pill" id="surahSearch" data-i18n-ph="searchSurah" placeholder="ابحث عن سورة..." oninput="renderSurahs()">
 <div class="row" id="bookmarkRow" style="display:none;margin-bottom:10px"><button class="gold" onclick="openBookmark()" data-i18n="bookmark">🔖 أكمل من آخر موضع</button></div>
-<div id="surahList"></div>
+<div id="surahList"></div><div id="juzList" style="display:none"></div>
+<div class="row" style="margin-top:6px"><button class="gold" onclick="showPage('mushaf')" data-i18n="openMushafPages">📕 افتح المصحف بالصفحات</button></div>
 </div>
 <div class="card" id="reader">
 <div class="row" style="margin-bottom:10px">
@@ -269,20 +418,30 @@ input[type=number]{width:100%;padding:12px;border-radius:10px;border:1px solid v
 </section>
 
 </main>
+<div id="playerBar">
+<button id="pbToggle" onclick="pbToggle()" aria-label="تشغيل / إيقاف">⏸</button>
+<div class="pb-title" id="pbTitle"></div>
+<button class="pb-close" onclick="pbStop()" aria-label="إغلاق">✕</button>
+</div>
+<div id="schedModal" onclick="if(event.target===this)closeSchedule()"><div class="box">
+<h2 data-i18n="scheduleTitle">جدول البث المباشر</h2>
+<div id="schedBody"></div>
+<div class="row" style="margin-top:14px"><button class="gold" onclick="closeSchedule()" data-i18n="close">إغلاق</button></div>
+</div></div>
 <nav class="tabs">
-<button class="active" onclick="showPage('prayer',this)"><span class="ico">🕌</span><span data-i18n="tabPrayer">الصلاة</span></button>
-<button onclick="showPage('quran',this)"><span class="ico">📖</span><span data-i18n="tabQuran">القرآن</span></button>
-<button onclick="showPage('mushaf',this)"><span class="ico">📕</span><span data-i18n="tabMushaf">المصحف</span></button>
-<button onclick="showPage('audio',this)"><span class="ico">🎧</span><span data-i18n="tabAudio">التلاوة</span></button>
-<button onclick="showPage('azkar',this)"><span class="ico">📿</span><span data-i18n="tabAzkar">الأذكار</span></button>
-<button onclick="showPage('settings',this)"><span class="ico">⚙️</span><span data-i18n="tabSettings">الإعدادات</span></button>
+<button data-nav="quran" onclick="showPage('quran',this)"><span class="ico">📖</span><span data-i18n="tabQuran">القرآن</span></button>
+<button data-nav="fav" onclick="showPage('fav',this)"><span class="ico">🤍</span><span data-i18n="tabFav">المفضلة</span></button>
+<button class="live-nav active" data-nav="home" onclick="showPage('home',this)"><span class="live-dot">📻</span><span data-i18n="tabLive">مباشر</span></button>
+<button data-nav="settings" onclick="showPage('settings',this)"><span class="ico">👤</span><span data-i18n="tabAccount">الحساب</span></button>
+<button data-nav="search" onclick="goSearch(this)"><span class="ico">🔍</span><span data-i18n="tabSearch">البحث</span></button>
 </nav>
+<audio id="liveAudio" preload="none"></audio>
 <audio id="adhanAudio" preload="none" src="https://www.islamcan.com/audio/adhan/azan1.mp3"></audio>
 <audio id="salawatAudio" preload="auto" src="salawat.mp3"></audio>
 <script>
 /* السمات واللغات */
 const THEMES=[
-{id:'green-gold',c1:'#0d2f24',c2:'#d4af37'},
+{id:'green-gold',c1:'#0a7a5c',c2:'#c9a227'},
 {id:'black-gold',c1:'#0a0a0a',c2:'#d4af37'},
 {id:'navy-silver',c1:'#0a1628',c2:'#c0c8d4'},
 {id:'brown-beige',c1:'#38291b',c2:'#d9b380'},
@@ -301,6 +460,15 @@ id:{subtitle:'Salat • Quran • Tilawah • Zikir',nextPrayer:'Salat berikutny
 };
 let curLang=localStorage.getItem('bp_lang')||'ar';
 let curTheme=localStorage.getItem('bp_theme')||'green-gold';
+
+const NEW_I18N={
+ar:{liveBadge:'🔴 مباشر',listeningNow:'تستمعون الآن إلى',liveName:'إذاعة القرآن الكريم من القاهرة',liveDesc:'بث مباشر على مدار الساعة: تلاوات وبرامج دينية من إذاعة القرآن الكريم بالقاهرة.',scheduleBtn:'☰ جدول البث المباشر',rawai:'روائع',viewAll:'عرض الكل ‹',rawai1:'سهرة مع القرآن',rawai2:'قبس من نور النبوة',rawai3:'أذكار وأدعية',rawai4:'من تسجيلاتنا الخارجية',rawai5:'المصحف الإلكتروني',voicesHeaven:'أصوات من السماء',nearAllah:'تقرب إلى الله أكثر',nearPrayer:'مواقيت الصلاة',nearQuran:'القرآن الكريم',nearQibla:'اتجاه القبلة',nearTasbeeh:'السبحة الإلكترونية',nearAzkar:'أذكار وأدعية',nearNames:'أسماء الله الحسنى',ayahDay:'آية اليوم',tabFav:'المفضلة',tabLive:'مباشر',tabAccount:'الحساب',tabSearch:'البحث',favTitle:'❤️ المفضلة',favEmpty:'لسه ما ضفتش سور للمفضلة. دوس على القلب جنب أي سورة في صفحة القرآن.',namesTitle:'✨ أسماء الله الحسنى',mushafElectronic:'المصحف الإلكتروني',segSurah:'سورة',segJuz:'جزء',openMushafPages:'📕 افتح المصحف بالصفحات',scheduleTitle:'جدول البث المباشر',close:'إغلاق',livePlaying:'البث المباشر شغال دلوقتي',liveStopped:'البث متوقف — دوس تشغيل للاستماع',liveLoading:'جاري الاتصال بالبث المباشر...',liveFail:'البث المباشر مش متاح دلوقتي، جرّب تاني أو اسمع تلاوة من الشيوخ',juzWord2:'الجزء',ayahsCount:'عدد الآيات',theme_green:'أخضر إذاعي / كريمي'},
+en:{liveBadge:'🔴 LIVE',listeningNow:'You are now listening to',liveName:'Holy Quran Radio — Cairo',liveDesc:'Live around the clock: recitations and religious programmes from Cairo Quran Radio.',scheduleBtn:'☰ Live schedule',rawai:'Highlights',viewAll:'View all ›',rawai1:'An Evening with the Quran',rawai2:'Light of Prophethood',rawai3:'Adhkar & Duas',rawai4:'From Our Recordings',rawai5:'Electronic Mushaf',voicesHeaven:'Voices from Heaven',nearAllah:'Draw Closer to Allah',nearPrayer:'Prayer Times',nearQuran:'Holy Quran',nearQibla:'Qibla Direction',nearTasbeeh:'Digital Tasbeeh',nearAzkar:'Adhkar & Duas',nearNames:'99 Names of Allah',ayahDay:'Ayah of the Day',tabFav:'Favorites',tabLive:'Live',tabAccount:'Account',tabSearch:'Search',favTitle:'❤️ Favorites',favEmpty:'No favorite surahs yet. Tap the heart next to any surah.',namesTitle:'✨ 99 Names of Allah',mushafElectronic:'Electronic Mushaf',segSurah:'Surah',segJuz:'Juz',openMushafPages:'📕 Open Mushaf pages',scheduleTitle:'Live schedule',close:'Close',livePlaying:'Live broadcast is playing',liveStopped:'Broadcast stopped — tap play to listen',liveLoading:'Connecting to live broadcast...',liveFail:'Live broadcast unavailable now, try again or listen to a reciter',juzWord2:'Juz',ayahsCount:'Ayahs',theme_green:'Radio Green / Cream'},
+fr:{liveBadge:'🔴 EN DIRECT',listeningNow:'Vous écoutez',liveName:'Radio du Saint Coran — Le Caire',liveDesc:'En direct 24h/24 : récitations et programmes religieux.',scheduleBtn:'☰ Programme en direct',rawai:'À la une',viewAll:'Tout voir ›',rawai1:'Soirée avec le Coran',rawai2:'Lumière de la prophétie',rawai3:'Adhkar et invocations',rawai4:'Nos enregistrements',rawai5:'Mushaf électronique',voicesHeaven:'Voix du ciel',nearAllah:'Se rapprocher d’Allah',nearPrayer:'Heures de prière',nearQuran:'Saint Coran',nearQibla:'Direction de la Qibla',nearTasbeeh:'Tasbih numérique',nearAzkar:'Adhkar et invocations',nearNames:'99 noms d’Allah',ayahDay:'Verset du jour',tabFav:'Favoris',tabLive:'Direct',tabAccount:'Compte',tabSearch:'Recherche',favTitle:'❤️ Favoris',favEmpty:'Aucune sourate favorite pour le moment.',namesTitle:'✨ 99 noms d’Allah',mushafElectronic:'Mushaf électronique',segSurah:'Sourate',segJuz:'Juz',openMushafPages:'📕 Pages du Mushaf',scheduleTitle:'Programme en direct',close:'Fermer',livePlaying:'Le direct est en cours',liveStopped:'Direct arrêté — appuyez sur lecture',liveLoading:'Connexion au direct...',liveFail:'Direct indisponible, réessayez plus tard',juzWord2:'Juz',ayahsCount:'Versets',theme_green:'Vert radio / crème'},
+tr:{liveBadge:'🔴 CANLI',listeningNow:'Şu an dinliyorsunuz',liveName:'Kur’an-ı Kerim Radyosu — Kahire',liveDesc:'7/24 canlı: tilavetler ve dini programlar.',scheduleBtn:'☰ Canlı yayın akışı',rawai:'Seçmeler',viewAll:'Tümünü gör ›',rawai1:'Kur’an ile Akşam',rawai2:'Nübüvvet Nurundan',rawai3:'Zikir ve Dualar',rawai4:'Kayıtlarımızdan',rawai5:'Elektronik Mushaf',voicesHeaven:'Semadan Sesler',nearAllah:'Allah’a Yaklaş',nearPrayer:'Namaz Vakitleri',nearQuran:'Kur’an-ı Kerim',nearQibla:'Kıble Yönü',nearTasbeeh:'Dijital Tesbih',nearAzkar:'Zikir ve Dualar',nearNames:'Esmaül Hüsna',ayahDay:'Günün Ayeti',tabFav:'Favoriler',tabLive:'Canlı',tabAccount:'Hesap',tabSearch:'Ara',favTitle:'❤️ Favoriler',favEmpty:'Henüz favori sure yok.',namesTitle:'✨ Esmaül Hüsna',mushafElectronic:'Elektronik Mushaf',segSurah:'Sure',segJuz:'Cüz',openMushafPages:'📕 Mushaf sayfaları',scheduleTitle:'Canlı yayın akışı',close:'Kapat',livePlaying:'Canlı yayın çalıyor',liveStopped:'Yayın durdu — dinlemek için oynat',liveLoading:'Canlı yayına bağlanılıyor...',liveFail:'Canlı yayın şu an yok, tekrar deneyin',juzWord2:'Cüz',ayahsCount:'Ayet',theme_green:'Radyo Yeşili / Krem'},
+ur:{liveBadge:'🔴 براہ راست',listeningNow:'آپ اب سن رہے ہیں',liveName:'قرآن کریم ریڈیو — قاہرہ',liveDesc:'چوبیس گھنٹے براہ راست: تلاوتیں اور دینی پروگرام۔',scheduleBtn:'☰ براہ راست شیڈول',rawai:'منتخب',viewAll:'سب دیکھیں ‹',rawai1:'قرآن کے ساتھ شام',rawai2:'نورِ نبوت',rawai3:'اذکار و دعائیں',rawai4:'ہماری ریکارڈنگز',rawai5:'الیکٹرانک مصحف',voicesHeaven:'آسمان کی آوازیں',nearAllah:'اللہ کے قریب ہوں',nearPrayer:'نماز کے اوقات',nearQuran:'قرآن کریم',nearQibla:'قبلہ کی سمت',nearTasbeeh:'ڈیجیٹل تسبیح',nearAzkar:'اذکار و دعائیں',nearNames:'اسماء الحسنیٰ',ayahDay:'آج کی آیت',tabFav:'پسندیدہ',tabLive:'براہ راست',tabAccount:'اکاؤنٹ',tabSearch:'تلاش',favTitle:'❤️ پسندیدہ',favEmpty:'ابھی کوئی پسندیدہ سورت نہیں۔',namesTitle:'✨ اسماء الحسنیٰ',mushafElectronic:'الیکٹرانک مصحف',segSurah:'سورت',segJuz:'پارہ',openMushafPages:'📕 مصحف کے صفحات',scheduleTitle:'براہ راست شیڈول',close:'بند کریں',livePlaying:'براہ راست نشریات چل رہی ہے',liveStopped:'نشریات بند ہے — چلائیں',liveLoading:'براہ راست سے جڑ رہے ہیں...',liveFail:'براہ راست ابھی دستیاب نہیں',juzWord2:'پارہ',ayahsCount:'آیات',theme_green:'ریڈیو سبز / کریمی'},
+id:{liveBadge:'🔴 LANGSUNG',listeningNow:'Anda sedang mendengarkan',liveName:'Radio Al-Quran — Kairo',liveDesc:'Siaran langsung 24 jam: tilawah dan program religi.',scheduleBtn:'☰ Jadwal siaran',rawai:'Pilihan',viewAll:'Lihat semua ›',rawai1:'Malam bersama Al-Quran',rawai2:'Cahaya Kenabian',rawai3:'Dzikir & Doa',rawai4:'Rekaman Kami',rawai5:'Mushaf Elektronik',voicesHeaven:'Suara dari Langit',nearAllah:'Lebih Dekat kepada Allah',nearPrayer:'Jadwal Shalat',nearQuran:'Al-Quran',nearQibla:'Arah Kiblat',nearTasbeeh:'Tasbih Digital',nearAzkar:'Dzikir & Doa',nearNames:'Asmaul Husna',ayahDay:'Ayat Hari Ini',tabFav:'Favorit',tabLive:'Langsung',tabAccount:'Akun',tabSearch:'Cari',favTitle:'❤️ Favorit',favEmpty:'Belum ada surah favorit.',namesTitle:'✨ Asmaul Husna',mushafElectronic:'Mushaf Elektronik',segSurah:'Surah',segJuz:'Juz',openMushafPages:'📕 Halaman Mushaf',scheduleTitle:'Jadwal siaran',close:'Tutup',livePlaying:'Siaran langsung diputar',liveStopped:'Siaran berhenti — tekan putar',liveLoading:'Menghubungkan siaran...',liveFail:'Siaran tidak tersedia saat ini',juzWord2:'Juz',ayahsCount:'Ayat',theme_green:'Hijau Radio / Krem'}};
+Object.keys(NEW_I18N).forEach(l=>{if(I18N[l])Object.assign(I18N[l],NEW_I18N[l])});
 function t(k){return (I18N[curLang]&&I18N[curLang][k])||I18N.ar[k]||k}
 function cityLabel(){return loc.city==='الإسكندرية'?t('alexandria'):loc.city==='موقعي الحالي'?t('myLocation'):loc.city}
 function applyTheme(id){curTheme=id;document.documentElement.dataset.theme=id;localStorage.setItem('bp_theme',id);
@@ -321,6 +489,7 @@ document.documentElement.dir=(curLang==='ar'||curLang==='ur')?'rtl':'ltr';
 document.querySelectorAll('[data-i18n]').forEach(el=>{el.textContent=t(el.dataset.i18n)});
 document.querySelectorAll('[data-i18n-ph]').forEach(el=>{el.placeholder=t(el.dataset.i18nPh)});
 renderThemes();renderLangs();
+try{document.getElementById('gregDate').textContent=new Intl.DateTimeFormat(LOCALES[curLang],{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date())}catch(e){}
 try{document.getElementById('hijri').textContent=new Intl.DateTimeFormat(LOCALES[curLang]+'-u-ca-islamic',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date())}catch(e){}
 if(appReady){renderPrayers();renderSurahs();if(ALL_RECITERS.length){renderReciters();
 document.getElementById('reciterCount').textContent=t('reciterInfo')+' '+ALL_RECITERS.length+' '+t('sheikhsWord')}
@@ -434,11 +603,25 @@ function updateQibla(){const b=qiblaBearing(loc.lat,loc.lng);const rot=heading==
 function enableCompass(){const start=()=>{window.addEventListener('deviceorientationabsolute',e=>{if(e.alpha!==null){heading=(360-e.alpha)%360;updateQibla()}});window.addEventListener('deviceorientation',e=>{if(e.webkitCompassHeading!==undefined){heading=e.webkitCompassHeading;updateQibla()}else if(e.alpha!==null&&heading===null){heading=(360-e.alpha)%360;updateQibla()}})};
 if(typeof DeviceOrientationEvent!=='undefined'&&DeviceOrientationEvent.requestPermission){DeviceOrientationEvent.requestPermission().then(r=>{if(r==='granted')start()}).catch(()=>{})}else start()}
 /* القرآن */
+function favSurahs(){try{return JSON.parse(localStorage.getItem('bp_fav_surahs')||'[]')}catch(e){return[]}}
+function toggleFav(n,ev){ev.stopPropagation();let f=favSurahs();f=f.includes(n)?f.filter(x=>x!==n):f.concat(n);localStorage.setItem('bp_fav_surahs',JSON.stringify(f));renderSurahs();renderFavs()}
 function renderSurahs(){const q=document.getElementById('surahSearch').value.trim();const list=document.getElementById('surahList');list.innerHTML='';
 document.getElementById('bookmarkRow').style.display=localStorage.getItem('bp_bookmark')?'flex':'none';
-for(const s of SURAHS){if(q&&!s.name.includes(q)&&String(s.n)!==q)continue;
-const d=document.createElement('div');d.className='surah-item';d.onclick=()=>openSurah(s.n);
-d.innerHTML='<span><span class="num">'+s.n+'</span>'+t('surahWord')+' '+s.name+'</span><span class="meta">'+(s.rev==='مكية'?t('makki'):t('madani'))+' • '+s.ayahs+' '+t('ayahWord')+'</span>';list.appendChild(d)}}
+const favs=favSurahs();
+for(const s of SURAHS){if(q&&!normAr(s.name).includes(normAr(q))&&String(s.n)!==q)continue;
+const d=document.createElement('div');d.className='surah-card';d.onclick=()=>openSurah(s.n);
+d.innerHTML='<span class="orn">'+s.n+'</span><span class="info"><span class="name">'+t('surahWord')+' '+s.name+'</span><div class="meta">'+(s.rev==='مكية'?t('makki'):t('madani'))+' - '+t('ayahsCount')+': '+s.ayahs+'</div></span><button class="fav'+(favs.includes(s.n)?' on':'')+'" onclick="toggleFav('+s.n+',event)" aria-label="المفضلة">'+(favs.includes(s.n)?'❤️':'🤍')+'</button><button class="play" onclick="event.stopPropagation();playSurah('+s.n+')" aria-label="تشغيل">▶</button>';list.appendChild(d)}}
+function renderFavs(){const f=favSurahs();const list=document.getElementById('favList');if(!list)return;list.innerHTML='';
+document.getElementById('favEmpty').style.display=f.length?'none':'block';
+f.forEach(n=>{const s=SURAHS[n-1];const d=document.createElement('div');d.className='surah-card';d.onclick=()=>{showPage('quran');openSurah(n)};
+d.innerHTML='<span class="orn">'+n+'</span><span class="info"><span class="name">'+t('surahWord')+' '+s.name+'</span><div class="meta">'+(s.rev==='مكية'?t('makki'):t('madani'))+' - '+t('ayahsCount')+': '+s.ayahs+'</div></span><button class="play" onclick="event.stopPropagation();playSurah('+n+')">▶</button>';list.appendChild(d)})}
+function quranTab(which){document.getElementById('segSurah').classList.toggle('active',which==='surah');document.getElementById('segJuz').classList.toggle('active',which==='juz');
+document.getElementById('surahList').style.display=which==='surah'?'block':'none';document.getElementById('juzList').style.display=which==='juz'?'block':'none';
+if(which==='juz')renderJuzList()}
+function renderJuzList(){const list=document.getElementById('juzList');list.innerHTML='';
+for(let j=1;j<=30;j++){const d=document.createElement('div');d.className='juz-card';
+d.innerHTML='<span>'+t('juzWord2')+' '+j+'</span><span class="meta" style="color:var(--muted);font-size:13px">'+t('pageWord')+' '+JUZ_PAGES[j-1]+'</span>';
+d.onclick=()=>{showPage('mushaf');showMushafPage(JUZ_PAGES[j-1])};list.appendChild(d)}}
 async function openSurah(n){if(n<1||n>114)return;currentSurah=n;
 document.getElementById('surahListCard').style.display='none';document.getElementById('reader').style.display='block';
 const s=SURAHS[n-1];document.getElementById('readerTitle').textContent=t('surahWord')+' '+s.name;
@@ -497,7 +680,7 @@ function initAudio(){
 const ss=document.getElementById('audioSurahSelect');SURAHS.forEach(s=>{const o=document.createElement('option');o.value=s.n;o.textContent=s.n+' - '+t('surahWord')+' '+s.name;ss.appendChild(o)});
 document.getElementById('audio').addEventListener('ended',()=>{if(document.getElementById('autoNext').checked&&selReciter){const m=selReciter.moshaf[selMoshaf];let cur=parseInt(ss.value);while(cur<114&&!surahAvailable(m,cur+1))cur++;if(cur<114){ss.value=cur+1;playSelected()}}});
 loadReciters()}
-function playSurah(n){showPage('audio',document.querySelectorAll('.tabs button')[3]);document.getElementById('audioSurahSelect').value=n;playSelected()}
+function playSurah(n){showPage('audio');document.getElementById('audioSurahSelect').value=n;playSelected()}
 function playSelected(){if(!selReciter)return;const m=selReciter.moshaf[selMoshaf];const n=parseInt(document.getElementById('audioSurahSelect').value);
 if(!surahAvailable(m,n)){document.getElementById('nowPlaying').textContent=t('surahWord')+' '+SURAHS[n-1].name+' '+t('notAvailable')+' '+selReciter.name+' '+t('tryOther');return}
 const a=document.getElementById('audio');a.src=m.server+String(n).padStart(3,'0')+'.mp3';
@@ -597,7 +780,51 @@ function resetAzkar(){azkarCounts={};renderAzkar(window._azkarKey||'morning')}
 let tasbeeh=0;
 function tasbeehTap(){tasbeeh++;document.getElementById('tasbeehCount').textContent=tasbeeh;if(navigator.vibrate)navigator.vibrate(15)}
 function tasbeehReset(){tasbeeh=0;document.getElementById('tasbeehCount').textContent=0}
-function showPage(name,btn){document.querySelectorAll('section.page').forEach(s=>s.classList.remove('active'));document.getElementById('page-'+name).classList.add('active');document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');window.scrollTo(0,0)}
+function showPage(name,btn){document.querySelectorAll('section.page').forEach(s=>s.classList.remove('active'));document.getElementById('page-'+name).classList.add('active');
+document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.nav===name||(name==='search'&&b.dataset.nav==='search')));
+if(name==='fav')renderFavs();window.scrollTo(0,0)}
+function goSearch(btn){showPage('quran');document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.nav==='search'));setTimeout(()=>document.getElementById('surahSearch').focus(),80)}
+
+/* ===== البث المباشر وشريط التشغيل ===== */
+const LIVE_STREAMS=['https://radio.xecod.com/station/quran-cairo','https://n12.radiojar.com/8s5u5tpdtwzuv'];
+let liveIdx=0,liveOn=false;
+function setLiveUI(){const b=document.getElementById('livePlayBtn');b.textContent=liveOn?'⏸':'▶';b.classList.toggle('playing',liveOn);
+document.getElementById('liveStatus').textContent=liveOn?t('livePlaying'):t('liveStopped')}
+function toggleLive(){const a=document.getElementById('liveAudio');
+if(liveOn){a.pause();a.removeAttribute('src');a.load();liveOn=false;setLiveUI();pbSync();return}
+document.getElementById('liveStatus').textContent=t('liveLoading');
+const tryStream=i=>{liveIdx=i;a.src=LIVE_STREAMS[i];a.play().then(()=>{liveOn=true;setLiveUI();pbShow(t('liveName'));pbSync()}).catch(()=>{if(i+1<LIVE_STREAMS.length)tryStream(i+1);else{document.getElementById('liveStatus').textContent=t('liveFail');liveOn=false;setLiveUI()}})};
+tryStream(0)}
+function shareLive(){const data={title:'BECKHAM PRAYER',text:t('liveName'),url:location.href};
+if(navigator.share)navigator.share(data).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(location.href).then(()=>alert(location.href))}
+function openSchedule(){const b=document.getElementById('schedBody');let html='<p class="small" style="margin-bottom:10px">'+t('liveDesc')+'</p>';
+PRAYERS.forEach(([k])=>{if(todayTimes[k])html+='<div class="prayer"><span>'+t('p_'+k)+'</span><span class="time">'+fmt(todayTimes[k])+'</span></div>'});
+b.innerHTML=html;document.getElementById('schedModal').classList.add('show')}
+function closeSchedule(){document.getElementById('schedModal').classList.remove('show')}
+function pbShow(title){document.getElementById('pbTitle').textContent=title;document.getElementById('playerBar').classList.add('show');document.body.style.paddingBottom='210px'}
+function pbSync(){const live=document.getElementById('liveAudio'),til=document.getElementById('audio');
+const playing=(liveOn&&!live.paused)||(til&&!til.paused&&til.src);
+document.getElementById('pbToggle').textContent=playing?'⏸':'▶';
+if(!playing&&!liveOn&&(!til||!til.src))document.getElementById('playerBar').classList.remove('show')}
+function pbToggle(){const live=document.getElementById('liveAudio'),til=document.getElementById('audio');
+if(liveOn){live.paused?live.play():live.pause()}
+else if(til&&til.src){til.paused?til.play():til.pause()}
+setTimeout(pbSync,150)}
+function pbStop(){const live=document.getElementById('liveAudio'),til=document.getElementById('audio');
+if(liveOn){live.pause();live.removeAttribute('src');live.load();liveOn=false;setLiveUI()}
+if(til){til.pause()}
+document.getElementById('playerBar').classList.remove('show');document.body.style.paddingBottom='150px'}
+function renderVoices(){const row=document.getElementById('voicesRow');if(!row)return;row.innerHTML='';
+FALLBACK_RECITERS.forEach(r=>{const b=document.createElement('button');b.className='voice-card';
+const initial=r.name.replace(/^الشيخ\s*/,'').charAt(0);
+b.innerHTML='<span class="voice-circle">'+initial+'</span><span class="t">'+r.name+'</span>';
+b.onclick=()=>{showPage('audio');if(ALL_RECITERS.length)selectReciter(r.id)};row.appendChild(b)})}
+const NAMES99='الرحمن،الرحيم،الملك،القدوس،السلام،المؤمن،المهيمن،العزيز،الجبار،المتكبر،الخالق،البارئ،المصور،الغفار،القهار،الوهاب،الرزاق،الفتاح،العليم،القابض،الباسط،الخافض،الرافع،المعز،المذل،السميع،البصير،الحكم،العدل،اللطيف،الخبير،الحليم،العظيم،الغفور،الشكور،العلي،الكبير،الحفيظ،المقيت،الحسيب،الجليل،الكريم،الرقيب،المجيب،الواسع،الحكيم،الودود،المجيد،الباعث،الشهيد،الحق،الوكيل،القوي،المتين،الولي،الحميد،المحصي،المبدئ،المعيد،المحيي،المميت،الحي،القيوم،الواجد،الماجد،الواحد،الأحد،الصمد،القادر،المقتدر،المقدم،المؤخر،الأول،الآخر،الظاهر،الباطن،الوالي،المتعالي،البر،التواب،المنتقم،العفو،الرؤوف،مالك الملك،ذو الجلال والإكرام،المقسط،الجامع،الغني،المغني،المانع،الضار،النافع،النور،الهادي،البديع،الباقي،الوارث،الرشيد،الصبور'.split('،');
+function renderNames(){const g=document.getElementById('namesGrid');if(!g||g.children.length)return;
+NAMES99.forEach((n,i)=>{const d=document.createElement('div');d.className='name-item';d.textContent=(i+1)+'. '+n;g.appendChild(d)})}
+const AYAT=[['﴿إِنَّ مَعَ الْعُسْرِ يُسْرًا﴾','سورة الشرح — 6'],['﴿أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ﴾','سورة الرعد — 28'],['﴿وَقُل رَّبِّ زِدْنِي عِلْمًا﴾','سورة طه — 114'],['﴿إِنَّ اللَّهَ مَعَ الصَّابِرِينَ﴾','سورة البقرة — 153'],['﴿فَاذْكُرُونِي أَذْكُرْكُمْ وَاشْكُرُوا لِي وَلَا تَكْفُرُونِ﴾','سورة البقرة — 152'],['﴿وَمَن يَتَّقِ اللَّهَ يَجْعَل لَّهُ مَخْرَجًا﴾','سورة الطلاق — 2'],['﴿رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي﴾','سورة طه — 25-26']];
+function renderAyah(){const a=AYAT[new Date().getDate()%AYAT.length];document.getElementById('ayahText').textContent=a[0];document.getElementById('ayahRef').textContent=a[1]}
+
 /* تهيئة */
 applyTheme(curTheme);applyLang();
 document.getElementById('duaText').textContent=DUAS[new Date().getDate()%DUAS.length];
@@ -608,7 +835,10 @@ document.getElementById('salawatToggle').checked=!!salawat.on;
 document.getElementById('salawatInterval').value=String(salawat.mins||15);
 if(salawat.on&&(!salawat.next||salawat.next<Date.now()))salawat.next=Date.now()+(salawat.mins||15)*60000;
 renderSalawatNext();
-renderPrayers();renderSurahs();initAudio();initMushaf();renderAzkar('morning');appReady=true;applyLang();
+renderPrayers();renderSurahs();initAudio();initMushaf();renderAzkar('morning');renderVoices();renderNames();renderAyah();renderFavs();setLiveUI();appReady=true;applyLang();setLiveUI();
+document.getElementById('audio').addEventListener('play',()=>{pbShow(document.getElementById('nowPlaying').textContent);pbSync()});
+document.getElementById('audio').addEventListener('pause',pbSync);
+document.getElementById('liveAudio').addEventListener('pause',()=>{if(liveOn){}pbSync()});
 setInterval(tick,1000);tick();
 setInterval(renderPrayers,600000);
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
