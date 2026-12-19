@@ -1413,7 +1413,7 @@ fr:{tabHome:'Accueil',tabMore:'Plus'},
 tr:{tabHome:'Ana Sayfa',tabMore:'Daha Fazla'},
 ur:{tabHome:'ہوم',tabMore:'مزید'},
 id:{tabHome:'Beranda',tabMore:'Lainnya'}};
-Object.keys(WAQAR_I18N).forEach(l=>{if(I18N[l])Object.assign(I18N[l],WAQAR_I18N[l])});
+Object.keys(WAQAR_I18N).forEach(l=>{if(I18N[l])Object.assign(I18N[l],WAQAR_I18N[l])}); if(typeof applyLang==='function')applyLang();
 const $id=id=>document.getElementById(id);
 function todayKey(d){d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function lsGet(k,def){try{const v=JSON.parse(localStorage.getItem(k));return v===null||v===undefined?def:v}catch(e){return def}}
